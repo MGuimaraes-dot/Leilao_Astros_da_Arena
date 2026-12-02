@@ -77,7 +77,7 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66
       <label>Crie uma Senha de Acesso *</label>
       <input id="cad-senha" type="password" required placeholder="Mínimo 4 caracteres">
 
-      <button type="submit" class="btn btn-gold">CONCLUIR CADASTRO E LIBERAR ACESSO →</button>
+      <button type="submit" id="btn-cad" class="btn btn-gold">CONCLUIR CADASTRO E LIBERAR ACESSO →</button>
     </form>
 
     <form id="form-login" style="display:none" onsubmit="fazerLogin(event)">
@@ -90,7 +90,7 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66
       <label>Senha *</label>
       <input id="log-senha" type="password" required placeholder="Sua senha">
 
-      <button type="submit" class="btn btn-gold">ENTRAR AGORA →</button>
+      <button type="submit" id="btn-log" class="btn btn-gold">ENTRAR AGORA →</button>
     </form>
   </div>
 </div>
@@ -123,45 +123,63 @@ function mudarAba(aba) {
   document.getElementById("form-login").style.display = aba === "log" ? "block" : "none";
 }
 
-function salvarCadastro(e) {
+async function salvarCadastro(e) {
   e.preventDefault();
-  const novo = {
-    id: "usr-" + Date.now(),
-    perfil: document.getElementById("cad-perfil").value,
-    nome: document.getElementById("cad-nome").value.trim(),
-    doc: document.getElementById("cad-doc").value.trim(),
-    whatsapp: document.getElementById("cad-whats").value.trim(),
-    fazenda: document.getElementById("cad-fazenda").value.trim(),
-    cidade: document.getElementById("cad-cidade").value.trim(),
-    ie: document.getElementById("cad-ie").value.trim(),
-    senha: document.getElementById("cad-senha").value.trim(),
-    criadoEm: new Date().toLocaleString("pt-BR")
-  };
+  const btn = document.getElementById("btn-cad");
+  btn.disabled = true;
+  btn.textContent = "SALVANDO NO SUPABASE...";
 
-  const usuarios = getUsuarios();
-  usuarios.push(novo);
-  saveUsuarios(usuarios);
-  setUsuarioLogado(novo);
+  try {
+    const novo = {
+      id: "usr-" + Date.now(),
+      perfil: document.getElementById("cad-perfil").value,
+      nome: document.getElementById("cad-nome").value.trim(),
+      doc: document.getElementById("cad-doc").value.trim(),
+      whatsapp: document.getElementById("cad-whats").value.trim(),
+      fazenda: document.getElementById("cad-fazenda").value.trim(),
+      cidade: document.getElementById("cad-cidade").value.trim(),
+      ie: document.getElementById("cad-ie").value.trim(),
+      senha: document.getElementById("cad-senha").value.trim()
+    };
 
-  alert("Cadastro realizado com sucesso! Seu acesso está liberado.");
-  window.location.href = redirectUrl || "Index.html";
+    await apiInsertUsuario(novo);
+    setUsuarioLogado(novo);
+
+    alert("Cadastro realizado com sucesso! Seu acesso está liberado.");
+    window.location.href = redirectUrl || "Index.html";
+  } catch (err) {
+    alert("Erro ao salvar cadastro: " + err.message);
+    btn.disabled = false;
+    btn.textContent = "CONCLUIR CADASTRO E LIBERAR ACESSO →";
+  }
 }
 
-function fazerLogin(e) {
+async function fazerLogin(e) {
   e.preventDefault();
-  const id = document.getElementById("log-id").value.trim();
-  const senha = document.getElementById("log-senha").value.trim();
-  const usuarios = getUsuarios();
-  const encontrado = usuarios.find(u => (u.whatsapp === id || u.doc === id) && u.senha === senha);
+  const btn = document.getElementById("btn-log");
+  btn.disabled = true;
+  btn.textContent = "VERIFICANDO...";
 
-  if (!encontrado) {
-    alert("Dados não encontrados ou senha incorreta. Verifique ou crie um novo cadastro.");
-    return;
+  try {
+    const id = document.getElementById("log-id").value.trim();
+    const senha = document.getElementById("log-senha").value.trim();
+    const encontrado = await apiLoginUsuario(id, senha);
+
+    if (!encontrado) {
+      alert("Dados não encontrados ou senha incorreta. Verifique ou crie um novo cadastro.");
+      btn.disabled = false;
+      btn.textContent = "ENTRAR AGORA →";
+      return;
+    }
+
+    setUsuarioLogado(encontrado);
+    alert(`Bem-vindo de volta, ${encontrado.nome}!`);
+    window.location.href = redirectUrl || "Index.html";
+  } catch (err) {
+    alert("Erro ao entrar: " + err.message);
+    btn.disabled = false;
+    btn.textContent = "ENTRAR AGORA →";
   }
-
-  setUsuarioLogado(encontrado);
-  alert(`Bem-vindo de volta, ${encontrado.nome}!`);
-  window.location.href = redirectUrl || "Index.html";
 }
 </script>
 </body>
