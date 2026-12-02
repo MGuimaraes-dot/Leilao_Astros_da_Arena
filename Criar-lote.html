@@ -89,161 +89,63 @@ input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px soli
           <input id="lote-valor" type="number" required placeholder="Ex: 1000">
         </div>
       </div>
+      <h3>📸 Fotos e Vídeo</h3>
 
-      <h3>📸 Fotos e Vídeo do Animal</h3>
-
-      <label>Foto Principal (Tirar foto na hora ou escolher da galeria) *</label>
+      <label>Foto Principal (Câmera ou Galeria) *</label>
       <div class="foto-box">
-        <input type="file" accept="image/*" required onchange="processarImagem(this, 'prev1', 'data1')">
-        <img id="prev1" class="preview-img" alt="Prévia Foto 1">
+        <input type="file" accept="image/*" required onchange="lerFoto(this, 'prev1', 'data1')">
+        <img id="prev1" class="preview-img" alt="Foto 1">
         <input type="hidden" id="data1">
       </div>
 
-      <label>Foto 2 - Outro Ângulo (Câmera ou Galeria)</label>
+      <label>Foto Secundária (Câmera ou Galeria)</label>
       <div class="foto-box">
-        <input type="file" accept="image/*" onchange="processarImagem(this, 'prev2', 'data2')">
-        <img id="prev2" class="preview-img" alt="Prévia Foto 2">
+        <input type="file" accept="image/*" onchange="lerFoto(this, 'prev2', 'data2')">
+        <img id="prev2" class="preview-img" alt="Foto 2">
         <input type="hidden" id="data2">
       </div>
 
-      <label>Link do Vídeo no YouTube (Opcional)</label>
-      <input id="lote-yt" type="url" placeholder="Cole o link aqui: https://youtu.be... ou ://youtube.com...">
+      <label>Vídeo do YouTube (Opcional)</label>
+      <input id="lote-yt" type="url" placeholder="https://youtu.be...">
 
-      <h3>🧬 Genealogia e Ficha Técnica</h3>
+      <h3>🧬 Genealogia</h3>
 
-      <label>PAI - Nome *</label>
-      <input id="g-pai" required placeholder="Nome do Pai">
+      <label>Nome do Pai *</label>
+      <input id="g-pai" required placeholder="Pai do animal">
 
       <div class="grid-2">
-        <div>
-          <label>PAI - PTA</label>
-          <input id="g-pai-pta" placeholder="Ex: +640 kg">
-        </div>
-        <div>
-          <label>PAI - Lactação / Destaque</label>
-          <input id="g-pai-lact" placeholder="Ex: 14.500 kg">
-        </div>
+        <div><label>PTA Pai</label><input id="g-pai-pta" placeholder="Ex: +600 kg"></div>
+        <div><label>Lactação / Destaque Pai</label><input id="g-pai-lact" placeholder="Ex: 14.000 kg"></div>
       </div>
 
-      <label>MÃE - Nome *</label>
-      <input id="g-mae" required placeholder="Nome da Mãe">
+      <label>Nome da Mãe *</label>
+      <input id="g-mae" required placeholder="Mãe do animal">
 
       <div class="grid-2">
-        <div>
-          <label>MÃE - PTA</label>
-          <input id="g-mae-pta" placeholder="Ex: +510 kg">
-        </div>
-        <div>
-          <label>MÃE - Lactação / Destaque</label>
-          <input id="g-mae-lact" placeholder="Ex: 12.200 kg">
-        </div>
+        <div><label>PTA Mãe</label><input id="g-mae-pta" placeholder="Ex: +500 kg"></div>
+        <div><label>Lactação / Destaque Mãe</label><input id="g-mae-lact" placeholder="Ex: 12.000 kg"></div>
       </div>
 
       <div class="grid-2">
-        <div>
-          <label>Avô Paterno</label>
-          <input id="g-avop" placeholder="Nome">
-        </div>
-        <div>
-          <label>Avó Paterna</label>
-          <input id="g-avap" placeholder="Nome">
-        </div>
+        <div><label>Avô Paterno</label><input id="g-avop"></div>
+        <div><label>Avó Paterna</label><input id="g-avap"></div>
       </div>
 
       <div class="grid-2">
-        <div>
-          <label>Avô Materno</label>
-          <input id="g-avom" placeholder="Nome">
-        </div>
-        <div>
-          <label>Avó Materna</label>
-          <input id="g-avam" placeholder="Nome">
-        </div>
+        <div><label>Avô Materno</label><input id="g-avom"></div>
+        <div><label>Avó Materna</label><input id="g-avam"></div>
       </div>
 
       <div class="grid-2">
-        <div>
-          <label>GPTA / IPGL</label>
-          <input id="g-gpta" placeholder="Ex: +598 / IPGL 165">
-        </div>
-        <div>
-          <label>Beta-Caseína (A2A2)</label>
-          <input id="g-a2" placeholder="Ex: A2A2">
-        </div>
+        <div><label>GPTA / IPGL</label><input id="g-gpta"></div>
+        <div><label>Beta-Caseína</label><input id="g-a2" placeholder="A2A2"></div>
       </div>
 
-      <label>Comentários Técnicos / Reprodutivos</label>
-      <textarea id="g-com" rows="3" placeholder="Ex: Prenhez confirmada, exame andrológico positivo, histórico de pista..."></textarea>
+      <label>Observações Técnicas</label>
+      <textarea id="g-com" rows="3" placeholder="Detalhes reprodutivos ou de pista..."></textarea>
 
-      <button type="submit" class="btn btn-gold">ENVIAR LOTE PARA APROVAÇÃO →</button>
-      <a class="btn btn-dark" href="Index.html">CANCELAR E VOLTAR</a>
+      <button type="submit" id="btn-enviar" class="btn btn-gold">ENVIAR LOTE →</button>
+      <a class="btn btn-dark" href="Index.html">VOLTAR</a>
     </form>
   </div>
 </div>
-
-<script src="app.js"></script>
-<script>
-document.getElementById("header-container").innerHTML = renderHeaderPublico();
-
-const user = getUsuarioLogado();
-const db = getDB();
-
-if (!user) {
-  document.getElementById("aviso-login").style.display = "block";
-} else {
-  document.getElementById("area-form").style.display = "block";
-  const leiloesDisponiveis = db.leiloes.filter(l => l.status !== "ENCERRADO" && l.status !== "ARQUIVADO");
-  document.getElementById("lote-leilao").innerHTML = leiloesDisponiveis.map(l =>
-    `<option value="${l.id}">${l.nome} (${l.cidade})</option>`
-  ).join("");
-}
-
-// Redimensiona a foto tirada na câmera ou galeria para carregar rápido
-function processarImagem(input, prevId, hiddenId) {
-  const file = input.files && input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    const img = new Image();
-    img.onload = function() {
-      const canvas = document.createElement("canvas");
-      const maxW = 800;
-      const scale = Math.min(1, maxW / img.width);
-      canvas.width = img.width * scale;
-      canvas.height = img.height * scale;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
-      document.getElementById(hiddenId).value = dataUrl;
-      const prev = document.getElementById(prevId);
-      prev.src = dataUrl;
-      prev.style.display = "block";
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-function enviarLote(e) {
-  e.preventDefault();
-  const foto1 = document.getElementById("data1").value;
-  if (!foto1) {
-    alert("Por favor, selecione ou tire a Foto Principal do animal.");
-    return;
-  }
-
-  const leilaoId = document.getElementById("lote-leilao").value;
-  const existentes = db.lotes.filter(x => x.leilaoId === leilaoId).length;
-  const numStr = String(existentes + 1).padStart(2, "0");
-
-  const novoLote = {
-    id: "lote-" + Date.now(),
-    leilaoId: leilaoId,
-    numero: numStr,
-    categoria: document.getElementById("lote-cat").value,
-    registro: document.getElementById("lote-reg").value.trim(),
-    nome: document.getElementById("lote-nome").value.trim().toUpperCase(),
-    raca: document.getElementById("lote-raca").value.trim(),
-    sexo: document.getElementById("lote-sexo").value,
-    nascimento: document.getElementById("lote-nasc").value.trim(),
-    vendedor: `${user.fazenda} (${user.nome})`,
