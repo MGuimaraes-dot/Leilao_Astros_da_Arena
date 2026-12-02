@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Criar Leilão - Astros da Arena</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0a1a33;color:#fff;padding-bottom:60px}
-.top{background:#071426;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e3a66}
-.top a{color:#f5c518;text-decoration:none;font-size:18px;font-weight:900}
+*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
+body{background:#050b16;color:#fff;padding-bottom:60px}
+.top{background:#071224;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f5c51855}
+.top a{color:#f5c518;text-decoration:none;font-size:16px;font-weight:900}
 .box{padding:14px}
-.card{background:#0f2447;border-radius:16px;padding:18px;border:1px solid #1e3a66}
-h2{margin:0 0 8px;color:#f5c518;font-size:20px}
+.card{background:#0c1d3a;border-radius:16px;padding:18px;border:1px solid #ffffff1f}
+h2{color:#f5c518;font-size:20px;margin-bottom:8px}
 label{font-size:12px;color:#cbd5e1;display:block;margin-top:12px;font-weight:700}
-input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66;background:#071426;color:#fff;margin-top:5px;font-size:15px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #ffffff22;background:#071224;color:#fff;margin-top:5px;font-size:15px}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.foto-box{background:#071426;border:1px dashed #f5c518;border-radius:12px;padding:12px;margin-top:6px;text-align:center}
+.foto-box{background:#071224;border:1px dashed #f5c518;border-radius:12px;padding:12px;margin-top:6px;text-align:center}
 .preview-img{width:100%;max-height:170px;object-fit:cover;border-radius:10px;margin-top:8px;display:none}
 .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-weight:900;text-decoration:none;margin-top:16px;border:none;cursor:pointer;font-size:15px}
 .btn-gold{background:#f5c518;color:#000}
-.btn-dark{background:#1e3a66;color:#fff}
+.btn-dark{background:#162d56;color:#fff}
 </style>
 </head>
 <body>
@@ -32,90 +32,63 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66
 <div class="box">
   <div class="card">
     <h2>🎤 Criar Novo Leilão</h2>
-    <p style="margin:0 0 10px;font-size:13px;color:#cbd5e1">Ao salvar, o leilão sobe automaticamente para a página inicial do site.</p>
-
     <form onsubmit="salvarLeilao(event)">
       <label>Nome do Leilão *</label>
-      <input id="lei-nome" required placeholder="Ex: 2º Leilão Astros da Arena - Edição Especial">
-
+      <input id="lei-nome" required placeholder="Ex: 2º Leilão Astros da Arena">
       <label>Cidade / Local *</label>
       <input id="lei-cidade" required placeholder="Ex: Meridiano - SP">
-
-      <label>Status Inicial na Página Principal *</label>
+      <label>Status Inicial *</label>
       <select id="lei-status">
-        <option value="ABERTO">🔥 Aberto Agora (Pré-Lance no Ar)</option>
+        <option value="ABERTO">🔥 Aberto Agora</option>
         <option value="EM_BREVE">📅 Próximo Leilão (Em Breve)</option>
       </select>
-
       <div class="grid-2">
-        <div>
-          <label>Data de Abertura *</label>
-          <input id="lei-abre" type="date" required>
-        </div>
-        <div>
-          <label>Data de Encerramento *</label>
-          <input id="lei-fecha" type="date" required>
-        </div>
+        <div><label>Data Abertura *</label><input id="lei-abre" type="date" required></div>
+        <div><label>Data Encerramento *</label><input id="lei-fecha" type="date" required></div>
       </div>
-
       <div class="grid-2">
-        <div>
-          <label>Horário de Encerramento *</label>
-          <input id="lei-hora" type="time" value="20:00" required>
-        </div>
-        <div>
-          <label>Incremento Mínimo (R$) *</label>
-          <select id="lei-inc">
-            <option value="20">De R$ 20 em R$ 20</option>
-            <option value="50">De R$ 50 em R$ 50</option>
-            <option value="100" selected>De R$ 100 em R$ 100</option>
-            <option value="150">De R$ 150 em R$ 150</option>
-            <option value="200">De R$ 200 em R$ 200</option>
-          </select>
-        </div>
+        <div><label>Horário *</label><input id="lei-hora" type="time" value="20:00" required></div>
+        <div><label>Incremento (R$) *</label><input id="lei-inc" type="number" value="100" required></div>
       </div>
-
-      <label>Quantidade de Parcelas *</label>
+      <label>Parcelas *</label>
       <input id="lei-parc" type="number" value="30" required>
-
-      <label>Imagem de Capa do Leilão (Câmera/Galeria ou deixe padrão)</label>
+      <label>Capa do Leilão (Opcional)</label>
       <div class="foto-box">
-        <input type="file" accept="image/*" onchange="processarCapa(this)">
-        <img id="prev-capa" class="preview-img" alt="Prévia Capa">
+        <input type="file" accept="image/*" onchange="lerCapa(this)">
+        <img id="prev-capa" class="preview-img">
         <input type="hidden" id="data-capa">
       </div>
-
-      <button type="submit" id="btn-salvar" class="btn btn-gold">PUBLICAR LEILÃO NA HOME →</button>
+      <button type="submit" id="btn-salvar" class="btn btn-gold">PUBLICAR LEILÃO →</button>
       <a class="btn btn-dark" href="Administrador.html">CANCELAR</a>
     </form>
   </div>
 </div>
-
-<script src="app.js"></script>
 <script>
+const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_KEY = "sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4";
+
 if (sessionStorage.getItem("astros_admin_ok") !== "1") {
   alert("Acesso restrito ao administrador.");
   window.location.href = "Administrador.html";
 }
 
-function processarCapa(input) {
+function lerCapa(input) {
   const file = input.files && input.files[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = function(e) {
     const img = new Image();
     img.onload = function() {
-      const canvas = document.createElement("canvas");
-      const maxW = 800;
-      const scale = Math.min(1, maxW / img.width);
-      canvas.width = img.width * scale;
-      canvas.height = img.height * scale;
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      const url = canvas.toDataURL("image/jpeg", 0.78);
+      const c = document.createElement("canvas");
+      const s = Math.min(1, 800 / img.width);
+      c.width = img.width * s;
+      c.height = img.height * s;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const url = c.toDataURL("image/jpeg", 0.78);
       document.getElementById("data-capa").value = url;
-      const prev = document.getElementById("prev-capa");
-      prev.src = url;
-      prev.style.display = "block";
+      const p = document.getElementById("prev-capa");
+      p.src = url;
+      p.style.display = "block";
     };
     img.src = e.target.result;
   };
@@ -126,29 +99,34 @@ async function salvarLeilao(e) {
   e.preventDefault();
   const btn = document.getElementById("btn-salvar");
   btn.disabled = true;
-  btn.textContent = "SALVANDO NO SUPABASE...";
+  btn.textContent = "PUBLICANDO...";
+
+  const novo = {
+    id: "leilao-" + Date.now(),
+    nome: document.getElementById("lei-nome").value.trim(),
+    cidade: document.getElementById("lei-cidade").value.trim(),
+    status: document.getElementById("lei-status").value,
+    data_abertura: document.getElementById("lei-abre").value,
+    data_encerramento: document.getElementById("lei-fecha").value,
+    horario: document.getElementById("lei-hora").value,
+    incremento: Number(document.getElementById("lei-inc").value),
+    parcelas: Number(document.getElementById("lei-parc").value) || 30,
+    capa: document.getElementById("data-capa").value || "https://pexels.com"
+  };
 
   try {
-    const novo = {
-      id: "leilao-" + Date.now(),
-      nome: document.getElementById("lei-nome").value.trim(),
-      cidade: document.getElementById("lei-cidade").value.trim(),
-      status: document.getElementById("lei-status").value,
-      data_abertura: document.getElementById("lei-abre").value,
-      data_encerramento: document.getElementById("lei-fecha").value,
-      horario: document.getElementById("lei-hora").value,
-      incremento: Number(document.getElementById("lei-inc").value),
-      parcelas: Number(document.getElementById("lei-parc").value) || 30,
-      capa: document.getElementById("data-capa").value || "https://unsplash.com"
-    };
-
-    await apiInsertLeilao(novo);
+    const res = await fetch(SUPABASE_URL + "/rest/v1/leiloes", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(novo)
+    });
+    if (!res.ok) throw new Error(await res.text());
     alert("Leilão criado e publicado na Home com sucesso!");
     window.location.href = "Administrador.html";
   } catch (err) {
-    alert("Erro ao criar leilão: " + err.message);
+    alert("Erro: " + err.message);
     btn.disabled = false;
-    btn.textContent = "PUBLICAR LEILÃO NA HOME →";
+    btn.textContent = "PUBLICAR LEILÃO →";
   }
 }
 </script>
