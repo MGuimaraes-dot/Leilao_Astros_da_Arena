@@ -51,19 +51,21 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66;backgr
     <div class="stats" id="resumo-stats"></div>
 
     <div class="tabs">
-      <button class="tab ativo" onclick="abrirAba('leiloes', this)">🏷 Gerenciar Leilões</button>
-      <button class="tab" onclick="abrirAba('pendentes', this)">⏳ Lotes Pendentes</button>
-      <button class="tab" onclick="abrirAba('aprovados', this)">🐂 Lotes no Ar</button>
-      <button class="tab" onclick="abrirAba('lances', this)">🔨 Lances Recebidos</button>
-      <button class="tab" onclick="abrirAba('usuarios', this)">👤 Cadastros</button>
+      <button class="tab ativo" id="t-leiloes" onclick="abrirAba('leiloes')">🏷 Gerenciar Leilões</button>
+      <button class="tab" id="t-pendentes" onclick="abrirAba('pendentes')">⏳ Lotes Pendentes</button>
+      <button class="tab" id="t-aprovados" onclick="abrirAba('aprovados')">🐂 Lotes no Ar</button>
+      <button class="tab" id="t-lances" onclick="abrirAba('lances')">🔨 Lances Recebidos</button>
+      <button class="tab" id="t-usuarios" onclick="abrirAba('usuarios')">👤 Cadastros</button>
     </div>
 
-    <div id="conteudo-aba"></div>
+    <div id="conteudo-aba"><div class="card">Carregando dados do Supabase...</div></div>
   </div>
 </div>
 
 <script src="app.js"></script>
 <script>
+let cacheLeiloes = [], cacheLotes = [], cacheLances = [], cacheUsuarios = [];
+
 if (sessionStorage.getItem("astros_admin_ok") === "1") {
   mostrarPainel();
 }
@@ -83,43 +85,55 @@ function sairAdmin() {
   window.location.reload();
 }
 
-function mostrarPainel() {
+async function mostrarPainel() {
   document.getElementById("tela-login").style.display = "none";
   document.getElementById("painel-admin").style.display = "block";
-  atualizarStats();
-  abrirAba("leiloes", document.querySelector(".tab"));
+  await recarregarTudo("leiloes");
+}
+
+async function recarregarTudo(abaAlvo) {
+  try {
+    [cacheLeiloes, cacheLotes, cacheLances, cacheUsuarios] = await Promise.all([
+      apiGetLeiloes(),
+      apiGetLotes(),
+      apiGetLances(),
+      apiGetUsuarios()
+    ]);
+    atualizarStats();
+    abrirAba(abaAlvo);
+  } catch (err) {
+    document.getElementById("conteudo-aba").innerHTML = `<div class="card" style="color:#f87171">Erro ao conectar ao Supabase: ${err.message}</div>`;
+  }
 }
 
 function atualizarStats() {
-  const db = getDB();
-  const lances = getLances();
-  const pendentes = db.lotes.filter(x => x.status === "PENDENTE").length;
-  const aprovados = db.lotes.filter(x => x.status === "APROVADO").length;
-  const totalVendas = db.lotes.filter(x => x.status === "APROVADO").reduce((acc, x) => acc + Number(x.lanceAtual || 0), 0);
+  const pendentes = cacheLotes.filter(x => x.status === "PENDENTE").length;
+  const aprovados = cacheLotes.filter(x => x.status === "APROVADO").length;
+  const totalVendas = cacheLotes.filter(x => x.status === "APROVADO").reduce((acc, x) => acc + Number(x.lance_atual || 0), 0);
 
   document.getElementById("resumo-stats").innerHTML = `
     <div class="stat-box"><div class="stat-num">${pendentes}</div><div class="stat-lbl">LOTES PENDENTES</div></div>
     <div class="stat-box"><div class="stat-num">${aprovados}</div><div class="stat-lbl">LOTES APROVADOS</div></div>
-    <div class="stat-box"><div class="stat-num">${lances.length}</div><div class="stat-lbl">LANCES REGISTRADOS</div></div>
+    <div class="stat-box"><div class="stat-num">${cacheLances.length}</div><div class="stat-lbl">LANCES REGISTRADOS</div></div>
     <div class="stat-box"><div class="stat-num">${formatarMoeda(totalVendas)}</div><div class="stat-lbl">SOMA LANCE ATUAL</div></div>
   `;
 }
 
-function abrirAba(aba, btn) {
+function abrirAba(aba) {
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("ativo"));
-  if (btn) btn.classList.add("ativo");
-  const db = getDB();
+  const tabEl = document.getElementById("t-" + aba);
+  if (tabEl) tabEl.classList.add("ativo");
   const box = document.getElementById("conteudo-aba");
 
   if (aba === "leiloes") {
-    box.innerHTML = db.leiloes.map(l => `
+    box.innerHTML = cacheLeiloes.map(l => `
       <div class="item">
         <div style="display:flex;justify-content:space-between;align-items:center">
           <strong style="color:#f5c518">${l.nome}</strong>
           <span style="font-size:11px;padding:3px 8px;border-radius:12px;background:#1e3a66">${l.status}</span>
         </div>
         <div style="font-size:12px;color:#cbd5e1;margin-top:6px">
-          📍 ${l.cidade} • Abre: ${formatarDataBR(l.dataAbertura)} • Encerra: ${formatarDataBR(l.dataEncerramento)} às ${l.horario}
+          📍 ${l.cidade} • Abre: ${formatarDataBR(l.data_abertura)} • Encerra: ${formatarDataBR(l.data_encerramento)} às ${l.horario}
         </div>
         <div style="margin-top:8px">
           ${l.status !== "ABERTO" ? `<button class="btn btn-green" onclick="mudarStatusLeilao('${l.id}','ABERTO')">▶ Abrir Agora</button>` : ""}
@@ -132,45 +146,43 @@ function abrirAba(aba, btn) {
   }
 
   if (aba === "pendentes") {
-    const lista = db.lotes.filter(x => x.status === "PENDENTE");
+    const lista = cacheLotes.filter(x => x.status === "PENDENTE");
     box.innerHTML = lista.length ? lista.map(l => `
       <div class="item">
         <img src="${l.foto1}" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:8px">
         <strong>LOTE ${l.numero} - ${l.nome}</strong> (${l.raca})<br>
-        <small style="color:#cbd5e1">Vendedor: ${l.vendedor} • WhatsApp: ${l.vendedorWhats || "-"}</small><br>
-        <small style="color:#f5c518">Lance Inicial: ${formatarMoeda(l.lanceAtual)}</small><br>
+        <small style="color:#cbd5e1">Vendedor: ${l.vendedor} • WhatsApp: ${l.vendedor_whats || "-"}</small><br>
+        <small style="color:#f5c518">Lance Inicial: ${formatarMoeda(l.lance_atual)}</small><br>
         <button class="btn btn-green" onclick="aprovarLote('${l.id}')">✔ Aprovar e Publicar</button>
-        <button class="btn btn-red" onclick="excluirLote('${l.id}')">✖ Recusar</button>
+        <button class="btn btn-red" onclick="excluirLote('${l.id}','pendentes')">✖ Recusar</button>
       </div>
     `).join("") : `<div class="card">Nenhum lote pendente de aprovação no momento.</div>`;
   }
 
   if (aba === "aprovados") {
-    const lista = db.lotes.filter(x => x.status === "APROVADO");
-    box.innerHTML = lista.map(l => `
+    const lista = cacheLotes.filter(x => x.status === "APROVADO");
+    box.innerHTML = lista.length ? lista.map(l => `
       <div class="item">
         <strong>LOTE ${l.numero} - ${l.nome}</strong><br>
-        <small style="color:#cbd5e1">Lance Atual: <strong style="color:#22c55e">${formatarMoeda(l.lanceAtual)}</strong> (${l.compradorLider})</small><br>
+        <small style="color:#cbd5e1">Lance Atual: <strong style="color:#22c55e">${formatarMoeda(l.lance_atual)}</strong> (${l.comprador_lider})</small><br>
         <a class="btn btn-dark" href="Lote.html?id=${l.id}">👁 Ver Página</a>
-        <button class="btn btn-red" onclick="excluirLote('${l.id}')">Remover</button>
+        <button class="btn btn-red" onclick="excluirLote('${l.id}','aprovados')">Remover</button>
       </div>
-    `).join("");
+    `).join("") : `<div class="card">Nenhum lote aprovado no ar.</div>`;
   }
 
   if (aba === "lances") {
-    const lances = getLances().slice().reverse();
-    box.innerHTML = lances.length ? lances.map(h => `
+    box.innerHTML = cacheLances.length ? cacheLances.map(h => `
       <div class="item">
-        <strong>${h.loteNome}</strong><br>
-        Comprador: <strong>${h.compradorNome}</strong> (${h.compradorWhats})<br>
-        Valor: <strong style="color:#22c55e">${formatarMoeda(h.valor)}</strong> • <small>${h.dataHora}</small>
+        <strong>${h.lote_nome}</strong><br>
+        Comprador: <strong>${h.comprador_nome}</strong> (${h.comprador_whats})<br>
+        Valor: <strong style="color:#22c55e">${formatarMoeda(h.valor)}</strong> • <small>${h.data_hora}</small>
       </div>
     `).join("") : `<div class="card">Nenhum lance registrado ainda.</div>`;
   }
 
   if (aba === "usuarios") {
-    const users = getUsuarios();
-    box.innerHTML = users.length ? users.map(u => `
+    box.innerHTML = cacheUsuarios.length ? cacheUsuarios.map(u => `
       <div class="item">
         <strong>${u.nome}</strong> (${u.perfil})<br>
         Fazenda: ${u.fazenda} • Cidade: ${u.cidade}<br>
@@ -180,36 +192,15 @@ function abrirAba(aba, btn) {
   }
 }
 
-function mudarStatusLeilao(id, novoStatus) {
-  const db = getDB();
-  const l = db.leiloes.find(x => x.id === id);
-  if (l) {
-    l.status = novoStatus;
-    saveDB(db);
-    atualizarStats();
-    abrirAba("leiloes", document.querySelector(".tab"));
-  }
+async function mudarStatusLeilao(id, novoStatus) {
+  await apiUpdateLeilao(id, { status: novoStatus });
+  await recarregarTudo("leiloes");
 }
 
-function aprovarLote(id) {
-  const db = getDB();
-  const lote = db.lotes.find(x => x.id === id);
-  if (lote) {
-    lote.status = "APROVADO";
-    saveDB(db);
-    atualizarStats();
-    abrirAba("pendentes", document.querySelectorAll(".tab")[1]);
-  }
+async function aprovarLote(id) {
+  await apiUpdateLote(id, { status: "APROVADO" });
+  alert("Lote aprovado e publicado no catálogo!");
+  await recarregarTudo("pendentes");
 }
 
-function excluirLote(id) {
-  if (!confirm("Tem certeza que deseja remover este lote?")) return;
-  const db = getDB();
-  db.lotes = db.lotes.filter(x => x.id !== id);
-  saveDB(db);
-  atualizarStats();
-  abrirAba("aprovados", document.querySelectorAll(".tab")[2]);
-}
-</script>
-</body>
-</html>
+async function excluirLote(id, abaAtual) {
