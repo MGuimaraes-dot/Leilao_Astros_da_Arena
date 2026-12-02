@@ -3,175 +3,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quero Vender - Cadastrar Lote - Astros da Arena</title>
+<title>Quero Vender - Astros da Arena</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0a1a33;color:#fff;padding-bottom:80px}
-.top{background:#071426;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #1e3a66}
-.logo{font-weight:900;font-size:20px;letter-spacing:.5px}.logo span{color:#f5c518}
-.menu-btn{font-size:28px;line-height:1;background:#0f2447;border:1px solid #1e3a66;border-radius:10px;color:#f5c518;cursor:pointer;padding:4px 12px;font-weight:900}
-.menu{display:none;background:#0f2447;padding:8px 12px;border-radius:14px;position:fixed;top:62px;right:14px;width:270px;z-index:200;border:1px solid #f5c518;box-shadow:0 12px 30px rgba(0,0,0,.65)}
-.menu a{display:block;color:#fff;text-decoration:none;padding:13px 10px;border-bottom:1px solid #1e3a66;font-weight:700;font-size:14px}
+*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
+body{background:#050b16;color:#fff;padding-bottom:90px}
+.top{background:#071224;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #f5c51855}
+.logo{font-weight:900;font-size:19px;color:#fff;text-decoration:none}.logo span{color:#f5c518}
+.menu-btn{font-size:24px;background:#0f2447;border:1px solid #f5c518;border-radius:10px;color:#f5c518;cursor:pointer;padding:6px 14px;font-weight:900}
+.menu{display:none;background:#0c1d3a;padding:6px 12px;border-radius:14px;position:fixed;top:64px;right:16px;width:270px;z-index:999;border:1px solid #f5c518}
+.menu a{display:block;color:#fff;text-decoration:none;padding:14px 10px;border-bottom:1px solid #ffffff1a;font-weight:700;font-size:14px}
 .menu a:last-child{border-bottom:none}
 .box{padding:14px}
-.card{background:#0f2447;border-radius:16px;padding:18px;border:1px solid #1e3a66;margin-bottom:14px}
-h2{margin:0 0 6px;font-size:20px;color:#f5c518}
-h3{margin:18px 0 8px;font-size:16px;color:#f5c518;border-top:1px solid #1e3a66;padding-top:14px}
+.card{background:#0c1d3a;border-radius:16px;padding:18px;border:1px solid #ffffff1f;margin-bottom:14px}
+h2{color:#f5c518;font-size:20px;margin-bottom:6px}
+h3{color:#f5c518;font-size:15px;margin:18px 0 6px;border-top:1px solid #ffffff1a;padding-top:14px}
 label{font-size:12px;color:#cbd5e1;display:block;margin-top:12px;font-weight:700}
-input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66;background:#071426;color:#fff;margin-top:5px;font-size:15px}
-.foto-box{background:#071426;border:1px dashed #f5c518;border-radius:12px;padding:12px;margin-top:6px;text-align:center}
-.foto-box input[type="file"]{border:none;padding:6px 0;font-size:13px}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #ffffff22;background:#071224;color:#fff;margin-top:5px;font-size:15px}
+.foto-box{background:#071224;border:1px dashed #f5c518;border-radius:12px;padding:12px;margin-top:6px;text-align:center}
 .preview-img{width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:8px;display:none}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-weight:900;text-decoration:none;margin-top:16px;border:none;cursor:pointer;font-size:15px}
 .btn-gold{background:#f5c518;color:#000}
-.btn-dark{background:#1e3a66;color:#fff}
-.whats-float{position:fixed;bottom:18px;right:18px;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:90}
+.btn-dark{background:#162d56;color:#fff}
 </style>
 </head>
 <body>
 
-<div id="header-container"></div>
-
+<div class="top">
+  <a href="Index.html" class="logo">⭐ ASTROS <span>DA ARENA</span></a>
+  <button type="button" class="menu-btn" id="btn-menu">⋮</button>
+</div>
+<div id="menu-dots" class="menu">
+  <a href="Index.html">🏠 Agenda de Leilões</a>
+  <a href="Catalogo.html">📋 Catálogo de Lotes</a>
+  <a href="Criar-lote.html">🐂 Quero Vender</a>
+  <a href="Cadastro-comprador.html">🤠 Entrar / Cadastro</a>
+</div>
 <div class="box">
   <div id="aviso-login" class="card" style="display:none;text-align:center">
     <h2>🐂 Quero Vender Meu Animal</h2>
-    <p style="color:#cbd5e1;font-size:14px">Para anunciar um lote nos Leilões Astros da Arena, faça primeiro seu cadastro rápido de vendedor.</p>
-    <a class="btn btn-gold" href="Cadastro-comprador.html?redirect=Criar-lote.html">CADASTRAR / ENTRAR AGORA →</a>
+    <p style="color:#cbd5e1;font-size:14px;margin:10px 0">Faça seu cadastro rápido de vendedor para anunciar seu lote.</p>
+    <a class="btn btn-gold" href="Cadastro-comprador.html?redirect=Criar-lote.html">CADASTRAR / ENTRAR →</a>
   </div>
 
   <div id="area-form" class="card" style="display:none">
-    <h2>🐂 Cadastrar Animal / Lote</h2>
-    <p style="color:#cbd5e1;font-size:13px;margin:0 0 10px">Preencha os dados completos. Após o envio, nossa equipe valida e publica no leilão.</p>
-
+    <h2>🐂 Cadastrar Animal</h2>
     <form onsubmit="enviarLote(event)">
-      <label>Leilão de Destino *</label>
+      <label>Leilão *</label>
       <select id="lote-leilao" required></select>
-
       <div class="grid-2">
-        <div>
-          <label>Categoria *</label>
-          <select id="lote-cat">
-            <option value="BOVINOS">🐂 BOVINOS</option>
-            <option value="SEMEN">🧬 SÊMEN</option>
-          </select>
-        </div>
-        <div>
-          <label>Sexo *</label>
-          <select id="lote-sexo">
-            <option value="MACHO">MACHO</option>
-            <option value="FÊMEA">FÊMEA</option>
-          </select>
-        </div>
+        <div><label>Categoria *</label><select id="lote-cat"><option value="BOVINOS">BOVINOS</option><option value="SEMEN">SÊMEN</option></select></div>
+        <div><label>Sexo *</label><select id="lote-sexo"><option value="MACHO">MACHO</option><option value="FÊMEA">FÊMEA</option></select></div>
       </div>
-
-      <label>Nome Completo do Animal *</label>
+      <label>Nome do Animal *</label>
       <input id="lote-nome" required placeholder="Ex: TROVÃO FIV ASTROS">
-
       <div class="grid-2">
-        <div>
-          <label>Raça / Linhagem *</label>
-          <input id="lote-raca" required placeholder="Ex: Nelore / Gir / Rodeio">
-        </div>
-        <div>
-          <label>Registro (RGD / PO)</label>
-          <input id="lote-reg" placeholder="Ex: AST 0412">
-        </div>
+        <div><label>Raça *</label><input id="lote-raca" required placeholder="Nelore / Rodeio"></div>
+        <div><label>Registro</label><input id="lote-reg" placeholder="AST 0412"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>Nascimento</label><input id="lote-nasc" placeholder="DD/MM/AAAA"></div>
+        <div><label>Lance Inicial (R$) *</label><input id="lote-valor" type="number" required placeholder="1000"></div>
       </div>
 
-      <div class="grid-2">
-        <div>
-          <label>Data de Nascimento</label>
-          <input id="lote-nasc" placeholder="DD/MM/AAAA">
-        </div>
-        <div>
-          <label>Lance Inicial (R$) *</label>
-          <input id="lote-valor" type="number" required placeholder="Ex: 1000">
-        </div>
-      </div>
       <h3>📸 Fotos e Vídeo</h3>
-
       <label>Foto Principal (Câmera ou Galeria) *</label>
       <div class="foto-box">
-        <input type="file" accept="image/*" required onchange="lerFoto(this, 'prev1', 'data1')">
-        <img id="prev1" class="preview-img" alt="Foto 1">
+        <input type="file" accept="image/*" required onchange="lerFoto(this,'prev1','data1')">
+        <img id="prev1" class="preview-img">
         <input type="hidden" id="data1">
       </div>
-
-      <label>Foto Secundária (Câmera ou Galeria)</label>
+      <label>Foto 2 (Câmera ou Galeria)</label>
       <div class="foto-box">
-        <input type="file" accept="image/*" onchange="lerFoto(this, 'prev2', 'data2')">
-        <img id="prev2" class="preview-img" alt="Foto 2">
+        <input type="file" accept="image/*" onchange="lerFoto(this,'prev2','data2')">
+        <img id="prev2" class="preview-img">
         <input type="hidden" id="data2">
       </div>
-
-      <label>Vídeo do YouTube (Opcional)</label>
-      <input id="lote-yt" type="url" placeholder="https://youtu.be...">
+      <label>Link do Vídeo no YouTube</label>
+      <input id="lote-yt" type="url" placeholder="Cole o link do YouTube">
 
       <h3>🧬 Genealogia</h3>
-
-      <label>Nome do Pai *</label>
-      <input id="g-pai" required placeholder="Pai do animal">
-
+      <label>Pai *</label><input id="g-pai" required>
       <div class="grid-2">
-        <div><label>PTA Pai</label><input id="g-pai-pta" placeholder="Ex: +600 kg"></div>
-        <div><label>Lactação / Destaque Pai</label><input id="g-pai-lact" placeholder="Ex: 14.000 kg"></div>
+        <div><label>PTA Pai</label><input id="g-pai-pta"></div>
+        <div><label>Lactação Pai</label><input id="g-pai-lact"></div>
       </div>
-
-      <label>Nome da Mãe *</label>
-      <input id="g-mae" required placeholder="Mãe do animal">
-
+      <label>Mãe *</label><input id="g-mae" required>
       <div class="grid-2">
-        <div><label>PTA Mãe</label><input id="g-mae-pta" placeholder="Ex: +500 kg"></div>
-        <div><label>Lactação / Destaque Mãe</label><input id="g-mae-lact" placeholder="Ex: 12.000 kg"></div>
+        <div><label>PTA Mãe</label><input id="g-mae-pta"></div>
+        <div><label>Lactação Mãe</label><input id="g-mae-lact"></div>
       </div>
-
       <div class="grid-2">
         <div><label>Avô Paterno</label><input id="g-avop"></div>
         <div><label>Avó Paterna</label><input id="g-avap"></div>
       </div>
-
       <div class="grid-2">
         <div><label>Avô Materno</label><input id="g-avom"></div>
         <div><label>Avó Materna</label><input id="g-avam"></div>
       </div>
-
       <div class="grid-2">
         <div><label>GPTA / IPGL</label><input id="g-gpta"></div>
         <div><label>Beta-Caseína</label><input id="g-a2" placeholder="A2A2"></div>
       </div>
+      <label>Comentários Técnicos</label>
+      <textarea id="g-com" rows="3"></textarea>
 
-      <label>Observações Técnicas</label>
-      <textarea id="g-com" rows="3" placeholder="Detalhes reprodutivos ou de pista..."></textarea>
-
-      <button type="submit" id="btn-enviar" class="btn btn-gold">ENVIAR LOTE →</button>
+      <button type="submit" id="btn-enviar" class="btn btn-gold">ENVIAR LOTE PARA APROVAÇÃO →</button>
       <a class="btn btn-dark" href="Index.html">VOLTAR</a>
     </form>
   </div>
 </div>
-<script src="app.js"></script>
 <script>
-document.getElementById("header-container").innerHTML = renderHeaderPublico();
+const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_KEY = "sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4";
 
-const user = getUsuarioLogado();
+document.getElementById("btn-menu").onclick = function(e) {
+  e.stopPropagation();
+  const m = document.getElementById("menu-dots");
+  m.style.display = m.style.display === "block" ? "none" : "block";
+};
+document.onclick = function() { document.getElementById("menu-dots").style.display = "none"; };
+
+const rawUser = localStorage.getItem("astros_usuario_logado");
+const user = rawUser ? JSON.parse(rawUser) : null;
 let todosLotes = [];
 
-async function iniciarCriarLote() {
-  if (!user) {
-    document.getElementById("aviso-login").style.display = "block";
-    return;
-  }
+async function iniciar() {
+  if (!user) { document.getElementById("aviso-login").style.display = "block"; return; }
   document.getElementById("area-form").style.display = "block";
+  const sel = document.getElementById("lote-leilao");
+  sel.innerHTML = "<option value='leilao-1'>1º Leilão Astros da Arena</option>";
   try {
-    const [leiloes, lotes] = await Promise.all([apiGetLeiloes(), apiGetLotes()]);
-    todosLotes = lotes;
-    const disponiveis = leiloes.filter(l => l.status !== "ENCERRADO" && l.status !== "ARQUIVADO");
-    document.getElementById("lote-leilao").innerHTML = disponiveis.map(l =>
-      `<option value="${l.id}">${l.nome} (${l.cidade})</option>`
-    ).join("");
-  } catch (err) {
-    alert("Erro ao carregar leilões: " + err.message);
-  }
+    const [r1, r2] = await Promise.all([
+      fetch(SUPABASE_URL + "/rest/v1/leiloes?select=id,nome,cidade,status", { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY } }),
+      fetch(SUPABASE_URL + "/rest/v1/lotes?select=id,leilao_id", { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY } })
+    ]);
+    const leiloes = r1.ok ? await r1.json() : [];
+    todosLotes = r2.ok ? await r2.json() : [];
+    const abertos = leiloes.filter(l => l.status !== "ENCERRADO" && l.status !== "ARQUIVADO");
+    if (abertos.length) {
+      sel.innerHTML = "";
+      abertos.forEach(l => {
+        const opt = document.createElement("option");
+        opt.value = l.id;
+        opt.textContent = l.nome + " (" + l.cidade + ")";
+        sel.appendChild(opt);
+      });
+    }
+  } catch (e) {}
 }
 
 function lerFoto(input, prevId, hiddenId) {
@@ -181,17 +160,16 @@ function lerFoto(input, prevId, hiddenId) {
   reader.onload = function(e) {
     const img = new Image();
     img.onload = function() {
-      const canvas = document.createElement("canvas");
-      const maxW = 750;
-      const scale = Math.min(1, maxW / img.width);
-      canvas.width = img.width * scale;
-      canvas.height = img.height * scale;
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
-      document.getElementById(hiddenId).value = dataUrl;
-      const prev = document.getElementById(prevId);
-      prev.src = dataUrl;
-      prev.style.display = "block";
+      const c = document.createElement("canvas");
+      const s = Math.min(1, 700 / img.width);
+      c.width = img.width * s;
+      c.height = img.height * s;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const url = c.toDataURL("image/jpeg", 0.75);
+      document.getElementById(hiddenId).value = url;
+      const p = document.getElementById(prevId);
+      p.src = url;
+      p.style.display = "block";
     };
     img.src = e.target.result;
   };
@@ -201,68 +179,47 @@ function lerFoto(input, prevId, hiddenId) {
 async function enviarLote(e) {
   e.preventDefault();
   const foto1 = document.getElementById("data1").value;
-  if (!foto1) {
-    alert("Selecione ou tire a Foto Principal do animal.");
-    return;
-  }
-
+  if (!foto1) { alert("Selecione ou tire a Foto Principal."); return; }
   const btn = document.getElementById("btn-enviar");
   btn.disabled = true;
-  btn.textContent = "ENVIANDO PARA O SUPABASE...";
+  btn.textContent = "ENVIANDO...";
+  const leilaoId = document.getElementById("lote-leilao").value;
+  const numStr = String(todosLotes.filter(x => x.leilao_id === leilaoId).length + 1).padStart(2, "0");
+
+  const payload = {
+    id: "lote-" + Date.now(), leilao_id: leilaoId, numero: numStr,
+    categoria: document.getElementById("lote-cat").value,
+    registro: document.getElementById("lote-reg").value.trim(),
+    nome: document.getElementById("lote-nome").value.trim().toUpperCase(),
+    raca: document.getElementById("lote-raca").value.trim(),
+    sexo: document.getElementById("lote-sexo").value,
+    nascimento: document.getElementById("lote-nasc").value.trim(),
+    vendedor: user.fazenda + " (" + user.nome + ")",
+    vendedor_whats: user.whatsapp, status: "PENDENTE",
+    lance_atual: Number(document.getElementById("lote-valor").value),
+    comprador_lider: "Lance Inicial", visitas: 1, foto1: foto1,
+    foto2: document.getElementById("data2").value || "",
+    youtube_url: document.getElementById("lote-yt").value.trim(),
+    genealogia: { pai: document.getElementById("g-pai").value.trim(), mae: document.getElementById("g-mae").value.trim(), comentarios: document.getElementById("g-com").value.trim() }
+  };
 
   try {
-    const leilaoId = document.getElementById("lote-leilao").value;
-    const qtd = todosLotes.filter(x => x.leilao_id === leilaoId).length;
-    const numStr = String(qtd + 1).padStart(2, "0");
-
-    const novoLote = {
-      id: "lote-" + Date.now(),
-      leilao_id: leilaoId,
-      numero: numStr,
-      categoria: document.getElementById("lote-cat").value,
-      registro: document.getElementById("lote-reg").value.trim(),
-      nome: document.getElementById("lote-nome").value.trim().toUpperCase(),
-      raca: document.getElementById("lote-raca").value.trim(),
-      sexo: document.getElementById("lote-sexo").value,
-      nascimento: document.getElementById("lote-nasc").value.trim(),
-      vendedor: `${user.fazenda} (${user.nome})`,
-      vendedor_whats: user.whatsapp,
-      status: "PENDENTE",
-      lance_atual: Number(document.getElementById("lote-valor").value),
-      comprador_lider: "Lance Inicial",
-      visitas: 1,
-      foto1: foto1,
-      foto2: document.getElementById("data2").value || "",
-      youtube_url: document.getElementById("lote-yt").value.trim(),
-      genealogia: {
-        pai: document.getElementById("g-pai").value.trim(),
-        paiPta: document.getElementById("g-pai-pta").value.trim(),
-        paiLact: document.getElementById("g-pai-lact").value.trim(),
-        mae: document.getElementById("g-mae").value.trim(),
-        maePta: document.getElementById("g-mae-pta").value.trim(),
-        maeLact: document.getElementById("g-mae-lact").value.trim(),
-        avoPaterno: document.getElementById("g-avop").value.trim(),
-        avoPaterna: document.getElementById("g-avap").value.trim(),
-        avoMaterno: document.getElementById("g-avom").value.trim(),
-        avoMaterna: document.getElementById("g-avam").value.trim(),
-        gpta: document.getElementById("g-gpta").value.trim(),
-        ipgl: "",
-        a2a2: document.getElementById("g-a2").value.trim(),
-        comentarios: document.getElementById("g-com").value.trim()
-      }
-    };
-
-    await apiInsertLote(novoLote);
-    alert("Lote enviado com sucesso para o Supabase! Aguarde a aprovação do Administrador.");
+    const res = await fetch(SUPABASE_URL + "/rest/v1/lotes", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error(await res.text());
+    alert("Lote enviado com sucesso! Aguarde aprovação no Admin.");
     window.location.href = "Index.html";
   } catch (err) {
-    alert("Erro ao enviar lote: " + err.message);
+    alert("Erro: " + err.message);
     btn.disabled = false;
-    btn.textContent = "ENVIAR LOTE →";
+    btn.textContent = "ENVIAR LOTE PARA APROVAÇÃO →";
   }
 }
 
-iniciarCriarLote();
+iniciar();
 </script>
 </body>
 </html>
