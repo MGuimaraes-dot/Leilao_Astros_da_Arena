@@ -149,3 +149,120 @@ input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px soli
     </form>
   </div>
 </div>
+<script src="app.js"></script>
+<script>
+document.getElementById("header-container").innerHTML = renderHeaderPublico();
+
+const user = getUsuarioLogado();
+let todosLotes = [];
+
+async function iniciarCriarLote() {
+  if (!user) {
+    document.getElementById("aviso-login").style.display = "block";
+    return;
+  }
+  document.getElementById("area-form").style.display = "block";
+  try {
+    const [leiloes, lotes] = await Promise.all([apiGetLeiloes(), apiGetLotes()]);
+    todosLotes = lotes;
+    const disponiveis = leiloes.filter(l => l.status !== "ENCERRADO" && l.status !== "ARQUIVADO");
+    document.getElementById("lote-leilao").innerHTML = disponiveis.map(l =>
+      `<option value="${l.id}">${l.nome} (${l.cidade})</option>`
+    ).join("");
+  } catch (err) {
+    alert("Erro ao carregar leilões: " + err.message);
+  }
+}
+
+function lerFoto(input, prevId, hiddenId) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const maxW = 750;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
+      document.getElementById(hiddenId).value = dataUrl;
+      const prev = document.getElementById(prevId);
+      prev.src = dataUrl;
+      prev.style.display = "block";
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+async function enviarLote(e) {
+  e.preventDefault();
+  const foto1 = document.getElementById("data1").value;
+  if (!foto1) {
+    alert("Selecione ou tire a Foto Principal do animal.");
+    return;
+  }
+
+  const btn = document.getElementById("btn-enviar");
+  btn.disabled = true;
+  btn.textContent = "ENVIANDO PARA O SUPABASE...";
+
+  try {
+    const leilaoId = document.getElementById("lote-leilao").value;
+    const qtd = todosLotes.filter(x => x.leilao_id === leilaoId).length;
+    const numStr = String(qtd + 1).padStart(2, "0");
+
+    const novoLote = {
+      id: "lote-" + Date.now(),
+      leilao_id: leilaoId,
+      numero: numStr,
+      categoria: document.getElementById("lote-cat").value,
+      registro: document.getElementById("lote-reg").value.trim(),
+      nome: document.getElementById("lote-nome").value.trim().toUpperCase(),
+      raca: document.getElementById("lote-raca").value.trim(),
+      sexo: document.getElementById("lote-sexo").value,
+      nascimento: document.getElementById("lote-nasc").value.trim(),
+      vendedor: `${user.fazenda} (${user.nome})`,
+      vendedor_whats: user.whatsapp,
+      status: "PENDENTE",
+      lance_atual: Number(document.getElementById("lote-valor").value),
+      comprador_lider: "Lance Inicial",
+      visitas: 1,
+      foto1: foto1,
+      foto2: document.getElementById("data2").value || "",
+      youtube_url: document.getElementById("lote-yt").value.trim(),
+      genealogia: {
+        pai: document.getElementById("g-pai").value.trim(),
+        paiPta: document.getElementById("g-pai-pta").value.trim(),
+        paiLact: document.getElementById("g-pai-lact").value.trim(),
+        mae: document.getElementById("g-mae").value.trim(),
+        maePta: document.getElementById("g-mae-pta").value.trim(),
+        maeLact: document.getElementById("g-mae-lact").value.trim(),
+        avoPaterno: document.getElementById("g-avop").value.trim(),
+        avoPaterna: document.getElementById("g-avap").value.trim(),
+        avoMaterno: document.getElementById("g-avom").value.trim(),
+        avoMaterna: document.getElementById("g-avam").value.trim(),
+        gpta: document.getElementById("g-gpta").value.trim(),
+        ipgl: "",
+        a2a2: document.getElementById("g-a2").value.trim(),
+        comentarios: document.getElementById("g-com").value.trim()
+      }
+    };
+
+    await apiInsertLote(novoLote);
+    alert("Lote enviado com sucesso para o Supabase! Aguarde a aprovação do Administrador.");
+    window.location.href = "Index.html";
+  } catch (err) {
+    alert("Erro ao enviar lote: " + err.message);
+    btn.disabled = false;
+    btn.textContent = "ENVIAR LOTE →";
+  }
+}
+
+iniciarCriarLote();
+</script>
+</body>
+</html>
