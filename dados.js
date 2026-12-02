@@ -1,14 +1,26 @@
 // ============================================================================
-// ASTROS DA ARENA - MOTOR DO SISTEMA (app.js)
+// ASTROS DA ARENA - CONEXÃO REAL COM SUPABASE (app.js)
 // ============================================================================
 
-const ADMIN_PASS = "admin123"; // Senha do painel administrativo
+const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_KEY = "sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4";
+const ADMIN_PASS = "admin123";
 const WHATSAPP_ATENDIMENTO = "5517999999999";
 
-function dataFutura(dias) {
-  const d = new Date();
-  d.setDate(d.getDate() + dias);
-  return d.toISOString().split("T")[0];
+async function sbFetch(path, options = {}) {
+  const headers = {
+    "apikey": SUPABASE_KEY,
+    "Authorization": `Bearer ${SUPABASE_KEY}`,
+    "Content-Type": "application/json",
+    ...(options.headers || {})
+  };
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { ...options, headers });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(errText || `Erro HTTP ${res.status}`);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
 }
 
 function formatarDataBR(iso) {
@@ -28,207 +40,106 @@ function extrairIdYoutube(url) {
   return match ? match[1] : (url.length === 11 ? url : "");
 }
 
-// Verifica automaticamente se o prazo do leilão já zerou
 function verificarStatusAutomatico(leilao) {
-  if (leilao.status === "ARQUIVADO" || leilao.status === "ENCERRADO") {
-    return leilao.status;
-  }
+  if (leilao.status === "ARQUIVADO" || leilao.status === "ENCERRADO") return leilao.status;
   const agora = new Date();
-  if (leilao.dataEncerramento) {
+  if (leilao.data_encerramento) {
     const horaFim = leilao.horario || "23:59";
-    const fim = new Date(`${leilao.dataEncerramento}T${horaFim}:00`);
-    if (agora >= fim) {
-      return "ENCERRADO";
-    }
+    const fim = new Date(`${leilao.data_encerramento}T${horaFim}:00`);
+    if (agora >= fim) return "ENCERRADO";
   }
-  if (leilao.status === "EM_BREVE" && leilao.dataAbertura) {
+  if (leilao.status === "EM_BREVE" && leilao.data_abertura) {
     const horaIni = leilao.horario || "00:00";
-    const inicio = new Date(`${leilao.dataAbertura}T${horaIni}:00`);
-    if (agora >= inicio) {
-      return "ABERTO";
-    }
+    const inicio = new Date(`${leilao.data_abertura}T${horaIni}:00`);
+    if (agora >= inicio) return "ABERTO";
   }
   return leilao.status;
 }
 
-const SEED_DATA = {
-  leiloes: [
-    {
-      id: "leilao-1",
-      nome: "1º Leilão Astros da Arena - Genética de Rodeio & Elite",
-      cidade: "Meridiano - SP",
-      status: "ABERTO",
-      dataAbertura: dataFutura(-2),
-      dataEncerramento: dataFutura(2),
-      horario: "20:00",
-      incremento: 100,
-      parcelas: 30,
-      capa: "https://unsplash.com"
-    },
-    {
-      id: "leilao-2",
-      nome: "Leilão Especial Touros de Pulo & Matrizes PO",
-      cidade: "São José do Rio Preto - SP",
-      status: "ABERTO",
-      dataAbertura: dataFutura(-1),
-      dataEncerramento: dataFutura(3),
-      horario: "20:30",
-      incremento: 150,
-      parcelas: 30,
-      capa: "https://unsplash.com"
-    },
-    {
-      id: "leilao-3",
-      nome: "Leilão Reserva Astros da Arena - Novilhas & Reprodutores",
-      cidade: "Barretos - SP",
-      status: "EM_BREVE",
-      dataAbertura: dataFutura(5),
-      dataEncerramento: dataFutura(8),
-      horario: "20:00",
-      incremento: 100,
-      parcelas: 30,
-      capa: "https://unsplash.com"
-    },
-    {
-      id: "leilao-4",
-      nome: "Mega Leilão Nacional Astros da Arena - Edição Ouro",
-      cidade: "Uberaba - MG",
-      status: "EM_BREVE",
-      dataAbertura: dataFutura(10),
-      dataEncerramento: dataFutura(14),
-      horario: "19:30",
-      incremento: 200,
-      parcelas: 30,
-      capa: "https://unsplash.com"
+// --- LEILÕES ---
+async function apiGetLeiloes() {
+  const lista = await sbFetch("leiloes?select=*&order=criado_em.desc");
+  for (const l of lista) {
+    const novo = verificarStatusAutomatico(l);
+    if (novo !== l.status) {
+      l.status = novo;
+      await apiUpdateLeilao(l.id, { status: novo });
     }
-  ],
-  lotes: [
-    {
-      id: "lote-101",
-      leilaoId: "leilao-1",
-      numero: "01",
-      categoria: "BOVINOS",
-      registro: "AST 0101",
-      nome: "REI DA ARENA FIV ASTROS",
-      raca: "Nelore / Linhagem Pulo",
-      sexo: "MACHO",
-      nascimento: "15/08/2023",
-      vendedor: "Fazenda Santa Fé - Meridiano/SP",
-      status: "APROVADO",
-      lanceAtual: 1200,
-      compradorLider: "HARAS VALE VERDE",
-      visitas: 148,
-      foto1: "https://unsplash.com",
-      foto2: "https://unsplash.com",
-      youtubeUrl: "https://youtube.com",
-      genealogia: {
-        pai: "TROVÃO NEGRO FIV",
-        paiPta: "+18,4",
-        paiLact: "TOP 0,5%",
-        mae: "ESTRELA DA ARENA PO",
-        maePta: "+14,2",
-        maeLact: "Matriz Campeã",
-        avoPaterno: "FURACÃO PO",
-        avoPaterna: "BONANÇA FIV",
-        avoMaterno: "IMPÉRIO DA ARENA",
-        avoMaterna: "RAINHA DO RODEIO",
-        gpta: "+21,5",
-        ipgl: "142",
-        a2a2: "A2A2",
-        comentarios: "Touro jovem de explosão muscular extrema, linhagem consagrada nas principais arenas do país. Exame andrológico positivo e pronto para cobertura."
-      }
-    },
-    {
-      id: "lote-102",
-      leilaoId: "leilao-1",
-      numero: "02",
-      categoria: "BOVINOS",
-      registro: "AST 0204",
-      nome: "MEDUSA FIV IMPERIAL",
-      raca: "Gir Leiteiro PO",
-      sexo: "FÊMEA",
-      nascimento: "10/03/2023",
-      vendedor: "Agropecuária Imperial - SP",
-      status: "APROVADO",
-      lanceAtual: 950,
-      compradorLider: "FAZENDA BOA VISTA",
-      visitas: 112,
-      foto1: "https://unsplash.com",
-      foto2: "https://unsplash.com",
-      youtubeUrl: "https://youtube.com",
-      genealogia: {
-        pai: "SANSÃO FIV KUBERA",
-        paiPta: "+642 kg",
-        paiLact: "14.890 kg",
-        mae: "DUQUESA FIV RADAR",
-        maePta: "+510 kg",
-        maeLact: "12.450 kg",
-        avoPaterno: "C.A. SANSÃO",
-        avoPaterna: "PROFANA DE BRASÍLIA",
-        avoMaterno: "RADAR DOS POÇÕES",
-        avoMaterna: "JÓIA FIV",
-        gpta: "+598 kg",
-        ipgl: "168",
-        a2a2: "A2A2",
-        comentarios: "Novilha de pista com excelente caracterização racial, úbere equilibrado e prenhez confirmada de touro provado."
-      }
-    },
-    {
-      id: "lote-201",
-      leilaoId: "leilao-2",
-      numero: "01",
-      categoria: "BOVINOS",
-      registro: "AST 0310",
-      nome: "GLADIADOR FIV BRUTO",
-      raca: "Brahman / Linhagem Rodeio",
-      sexo: "MACHO",
-      nascimento: "22/06/2022",
-      vendedor: "Cia Astros da Arena",
-      status: "APROVADO",
-      lanceAtual: 1800,
-      compradorLider: "CIA DE RODEIO OURO",
-      visitas: 204,
-      foto1: "https://unsplash.com",
-      foto2: "https://unsplash.com",
-      youtubeUrl: "https://youtube.com",
-      genealogia: {
-        pai: "TITÃ DA ARENA",
-        paiPta: "Elite Pulo",
-        paiLact: "Invicto 2024",
-        mae: "BRASA FIV",
-        maePta: "Matriz Ouro",
-        maeLact: "Linhagem Americana",
-        avoPaterno: "CORONEL",
-        avoPaterna: "FÚRIA PO",
-        avoMaterno: "TERREMOTO",
-        avoMaterna: "CHAMA PO",
-        gpta: "TOP 1%",
-        ipgl: "155",
-        a2a2: "A2A2",
-        comentarios: "Atleta de arena com alta intensidade de giro e coice. Acompanha histórico completo de apresentações e documentação sanitária."
-      }
-    }
-  ]
-};
-
-function getDB() {
-  const raw = localStorage.getItem("astros_arena_db_v1");
-  let db = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(SEED_DATA));
-  let mudou = !raw;
-  db.leiloes = db.leiloes.map(l => {
-    const novoStatus = verificarStatusAutomatico(l);
-    if (novoStatus !== l.status) {
-      l.status = novoStatus;
-      mudou = true;
-    }
-    return l;
-  });
-  if (mudou) saveDB(db);
-  return db;
+  }
+  return lista;
 }
 
-function saveDB(db) {
-  localStorage.setItem("astros_arena_db_v1", JSON.stringify(db));
+async function apiInsertLeilao(dados) {
+  return sbFetch("leiloes", {
+    method: "POST",
+    headers: { "Prefer": "return=representation" },
+    body: JSON.stringify(dados)
+  });
+}
+
+async function apiUpdateLeilao(id, patch) {
+  return sbFetch(`leiloes?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify(patch)
+  });
+}
+
+// --- LOTES ---
+async function apiGetLotes() {
+  return sbFetch("lotes?select=*&order=numero.asc");
+}
+
+async function apiInsertLote(dados) {
+  return sbFetch("lotes", {
+    method: "POST",
+    headers: { "Prefer": "return=representation" },
+    body: JSON.stringify(dados)
+  });
+}
+
+async function apiUpdateLote(id, patch) {
+  return sbFetch(`lotes?id=eq.${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify(patch)
+  });
+}
+
+async function apiDeleteLote(id) {
+  return sbFetch(`lotes?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
+// --- LANCES ---
+async function apiGetLances(loteId = null) {
+  const filtro = loteId ? `lote_id=eq.${encodeURIComponent(loteId)}&` : "";
+  return sbFetch(`lances?${filtro}select=*&order=criado_em.desc`);
+}
+
+async function apiInsertLance(dados) {
+  return sbFetch("lances", {
+    method: "POST",
+    headers: { "Prefer": "return=representation" },
+    body: JSON.stringify(dados)
+  });
+}
+
+// --- USUÁRIOS ---
+async function apiGetUsuarios() {
+  return sbFetch("usuarios?select=*&order=criado_em.desc");
+}
+
+async function apiInsertUsuario(dados) {
+  return sbFetch("usuarios", {
+    method: "POST",
+    headers: { "Prefer": "return=representation" },
+    body: JSON.stringify(dados)
+  });
+}
+
+async function apiLoginUsuario(identificador, senha) {
+  const idEnc = encodeURIComponent(identificador);
+  const senEnc = encodeURIComponent(senha);
+  const res = await sbFetch(`usuarios?or=(whatsapp.eq.${idEnc},doc.eq.${idEnc})&senha=eq.${senEnc}&select=*`);
+  return res && res.length ? res[0] : null;
 }
 
 function getUsuarioLogado() {
@@ -239,24 +150,6 @@ function getUsuarioLogado() {
 function setUsuarioLogado(user) {
   if (user) localStorage.setItem("astros_usuario_logado", JSON.stringify(user));
   else localStorage.removeItem("astros_usuario_logado");
-}
-
-function getUsuarios() {
-  const raw = localStorage.getItem("astros_usuarios");
-  return raw ? JSON.parse(raw) : [];
-}
-
-function saveUsuarios(lista) {
-  localStorage.setItem("astros_usuarios", JSON.stringify(lista));
-}
-
-function getLances() {
-  const raw = localStorage.getItem("astros_lances");
-  return raw ? JSON.parse(raw) : [];
-}
-
-function saveLances(lista) {
-  localStorage.setItem("astros_lances", JSON.stringify(lista));
 }
 
 function renderHeaderPublico() {
@@ -291,3 +184,5 @@ function toggleMenu() {
 function sairConta(e) {
   e.preventDefault();
   setUsuarioLogado(null);
+  window.location.href = "Index.html";
+}
