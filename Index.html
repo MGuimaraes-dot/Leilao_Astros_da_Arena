@@ -1,11 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leilões Astros da Arena</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
+body{background:#050b16;color:#f8fafc;padding-bottom:90px}
+.top{background:#071224;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #f5c51855}
+.logo{font-weight:900;font-size:19px;color:#fff;text-decoration:none}.logo span{color:#f5c518}
+.menu-btn{font-size:24px;background:#0f2447;border:1px solid #f5c518;border-radius:10px;color:#f5c518;cursor:pointer;padding:6px 14px;font-weight:900}
+.menu{display:none;background:#0c1d3a;padding:6px 12px;border-radius:14px;position:fixed;top:64px;right:16px;width:270px;z-index:999;border:1px solid #f5c518}
+.menu a{display:block;color:#fff;text-decoration:none;padding:14px 10px;border-bottom:1px solid #ffffff1a;font-weight:700;font-size:14px}
+.menu a:last-child{border-bottom:none}
+.hero{position:relative;margin:14px;border-radius:20px;overflow:hidden;border:1px solid #f5c51888;min-height:285px;display:flex;flex-direction:column;justify-content:flex-end;background:#0f2447}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to top,#050b16 18%,#050b1688 60%,#050b1622 100%);z-index:2}
+.hero-content{position:relative;z-index:3;padding:20px 16px}
+.badge-hero{background:#f5c518;color:#000;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:900;display:inline-block;margin-bottom:8px}
+.hero-content h1{font-size:26px;font-weight:900;margin-bottom:6px}.hero-content h1 span{color:#f5c518}
+.hero-content p{color:#e2e8f0;font-size:13px;line-height:1.4}
+.sec-header{margin:22px 16px 12px;display:flex;align-items:center;justify-content:space-between}
+.sec-title{font-size:16px;font-weight:900;color:#f5c518;text-transform:uppercase}
+.leilao-card{background:#0c1d3a;margin:0 14px 18px;border-radius:18px;overflow:hidden;border:1px solid #ffffff22}
+.img-container{position:relative;height:195px;background:#132a52}
+.img-container img{width:100%;height:100%;object-fit:cover;display:block}
+.tag-float{position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:900}
+.tag-aberto{background:#16a34a;color:#fff}
+.tag-breve{background:#071426;color:#f5c518;border:1px solid #f5c518}
+.tag-encerrado{background:#dc2626;color:#fff}
+.leilao-body{padding:16px}
+.leilao-body h3{font-size:18px;font-weight:900;margin-bottom:10px;color:#fff}
+.meta{color:#cbd5e1;font-size:13px;margin-bottom:6px}
+.btn-row{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin-top:14px}
+.btn{display:flex;align-items:center;justify-content:center;padding:14px 10px;border-radius:12px;font-weight:900;text-decoration:none;font-size:13px;border:none}
+.btn-gold{background:#f5c518;color:#000}
+.btn-dark{background:#162d56;color:#fff}
+.whats-float{position:fixed;bottom:20px;right:18px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:90}
+footer{text-align:center;color:#64748b;font-size:12px;padding:24px 16px;border-top:1px solid #ffffff14;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="Index.html" class="logo">⭐ ASTROS <span>DA ARENA</span></a>
+  <button type="button" class="menu-btn" id="btn-menu-top">⋮</button>
+</div>
+<div id="menu-dots" class="menu">
+  <a href="Index.html">🏠 Agenda de Leilões</a>
+  <a href="Catalogo.html">📋 Catálogo Geral de Lotes</a>
+  <a href="Criar-lote.html">🐂 Quero Vender (Cadastrar Animal)</a>
+  <a href="Cadastro-comprador.html">🤠 Entrar / Criar Cadastro</a>
+</div>
+<div class="hero">
+  <img class="hero-bg" src="https://pexels.com" alt="Astros da Arena">
+  <div class="hero-grad"></div>
+  <div class="hero-content">
+    <span class="badge-hero">★ PLATAFORMA OFICIAL DE LEILÕES</span>
+    <h1>Leilões <span>Astros da Arena</span></h1>
+    <p>Genética selecionada de rodeio e elite • Pré-lances em tempo real • Compra 100% segura</p>
+  </div>
+</div>
+<div class="sec-header"><div class="sec-title">🔥 Leilões em Aberto</div><span style="font-size:11px;color:#22c55e;font-weight:800">● PRÉ-LANCE NO AR</span></div>
+<div id="lista-abertos"></div>
+<div id="sec-breve" style="display:none"><div class="sec-header"><div class="sec-title">📅 Próximos Leilões</div></div><div id="lista-breve"></div></div>
+<div id="sec-encerrados" style="display:none"><div class="sec-header"><div class="sec-title" style="color:#f87171">🔒 Leilões Encerrados</div></div><div id="lista-encerrados"></div></div>
+<a href="https://wa.me" target="_blank" class="whats-float">💬</a>
+<footer><strong>LEILÕES ASTROS DA ARENA</strong><br>Meridiano - SP | © 2026</footer>
+<script>
+const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_KEY = "sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4";
+
+const FOTOS_TOUROS = [
+  "https://pexels.com",
+  "https://pexels.com",
+  "https://pexels.com",
+  "https://pexels.com"
+];
+
 document.getElementById("btn-menu-top").onclick = function(e) {
   e.stopPropagation();
   const m = document.getElementById("menu-dots");
   m.style.display = m.style.display === "block" ? "none" : "block";
 };
-document.onclick = function() {
-  document.getElementById("menu-dots").style.display = "none";
-};
+document.onclick = function() { document.getElementById("menu-dots").style.display = "none"; };
 
 function fmtData(iso) {
   if (!iso) return "";
@@ -26,20 +104,9 @@ const AMOSTRA = [
 ];
 
 function cardHtml(l, idx, tipo) {
-  const foto = l.capa || FOTOS_TOUROS[idx % 4];
-  const tag = tipo === "ABERTO" ? `<span class="tag-float tag-aberto">● PRÉ-LANCE NO AR</span>` : tipo === "EM_BREVE" ? `<span class="tag-float tag-breve">⏳ EM BREVE</span>` : `<span class="tag-float tag-encerrado">🔒 ENCERRADO</span>`;
-  return `<div class="leilao-card">
-    <div class="img-container">${tag}<img src="${foto}" onerror="this.src='${FOTOS_TOUROS[idx % 4]}'"></div>
-    <div class="leilao-body">
-      <h3>${l.nome}</h3>
-      <div class="meta">📍 Local: <strong>${l.cidade}</strong></div>
-      <div class="meta">⏰ ${tipo === "EM_BREVE" ? "Abre" : "Encerra"}: <strong>${fmtData(tipo === "EM_BREVE" ? l.data_abertura : l.data_encerramento)} às ${l.horario}</strong></div>
-      <div class="btn-row">
-        <a class="btn btn-dark" href="Catalogo.html?leilao=${l.id}">📋 CATÁLOGO</a>
-        <a class="btn btn-gold" href="Catalogo.html?leilao=${l.id}">VER LOTES →</a>
-      </div>
-    </div>
-  </div>`;
+  const foto = (l.capa && l.capa.includes("pexels")) ? l.capa : FOTOS_TOUROS[idx % 4];
+  const tag = tipo === "ABERTO" ? '<span class="tag-float tag-aberto">● PRÉ-LANCE NO AR</span>' : tipo === "EM_BREVE" ? '<span class="tag-float tag-breve">⏳ EM BREVE</span>' : '<span class="tag-float tag-encerrado">🔒 ENCERRADO</span>';
+  return '<div class="leilao-card"><div class="img-container">' + tag + '<img src="' + foto + '"></div><div class="leilao-body"><h3>' + l.nome + '</h3><div class="meta">📍 Local: <strong>' + l.cidade + '</strong></div><div class="meta">⏰ ' + (tipo === "EM_BREVE" ? "Abre" : "Encerra") + ': <strong>' + fmtData(tipo === "EM_BREVE" ? l.data_abertura : l.data_encerramento) + ' às ' + l.horario + '</strong></div><div class="btn-row"><a class="btn btn-dark" href="Catalogo.html?leilao=' + l.id + '">📋 CATÁLOGO</a><a class="btn btn-gold" href="Catalogo.html?leilao=' + l.id + '">VER LOTES →</a></div></div></div>';
 }
 
 function desenhar(lista) {
