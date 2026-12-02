@@ -1,24 +1,149 @@
-<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Criar Leilão</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>body{font-family:Arial;background:#f8fafc;padding:16px}form{background:#fff;padding:18px;border-radius:16px;max-width:560px;margin:0 auto}input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:11px;margin:6px 0}button{width:100%;padding:16px;background:#f97316;color:#fff;border:0;border-radius:13px;font-weight:900;margin-top:12px}.lote{display:flex;gap:10px;align-items:center;background:#f8fafc;padding:10px;border-radius:10px;margin:6px 0}.lote img{width:60px;height:60px;object-fit:cover;border-radius:8px}</style></head>
-<body><form onsubmit="salvar(event)"><h2>🏷️ Criar Leilão</h2>
-<label>Nome*</label><input id="nome" required>
-<label>Cidade</label><input id="cidade">
-<label>Imagem da capa*</label><input id="capa" required>
-<label>Data que abre*</label><input id="inicio" type="datetime-local" required>
-<label>Data que encerra*</label><input id="fim" type="datetime-local" required>
-<label>Incremento</label><select id="inc"><option value="20">De 20 em 20</option><option value="50">De 50 em 50</option><option value="200">De 200 em 200</option></select>
-<label>Comissão do leilão %</label><input id="comissao" type="number" value="6" min="0" max="30">
-<label>Prorrogação se der lance no final (min)</label><input id="pror" type="number" value="2">
-<h3>Vincular lotes aprovados:</h3><div id="lista"></div>
-<button>CRIAR LEILÃO</button></form>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criar Leilão - Astros da Arena</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0a1a33;color:#fff;padding-bottom:60px}
+.top{background:#071426;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e3a66}
+.top a{color:#f5c518;text-decoration:none;font-size:18px;font-weight:900}
+.box{padding:14px}
+.card{background:#0f2447;border-radius:16px;padding:18px;border:1px solid #1e3a66}
+h2{margin:0 0 8px;color:#f5c518;font-size:20px}
+label{font-size:12px;color:#cbd5e1;display:block;margin-top:12px;font-weight:700}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66;background:#071426;color:#fff;margin-top:5px;font-size:15px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foto-box{background:#071426;border:1px dashed #f5c518;border-radius:12px;padding:12px;margin-top:6px;text-align:center}
+.preview-img{width:100%;max-height:170px;object-fit:cover;border-radius:10px;margin-top:8px;display:none}
+.btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-weight:900;text-decoration:none;margin-top:16px;border:none;cursor:pointer;font-size:15px}
+.btn-gold{background:#f5c518;color:#000}
+.btn-dark{background:#1e3a66;color:#fff}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a href="Administrador.html">← Voltar ao Admin</a>
+  <b>Novo Leilão</b>
+</div>
+
+<div class="box">
+  <div class="card">
+    <h2>🎤 Criar Novo Leilão</h2>
+    <p style="margin:0 0 10px;font-size:13px;color:#cbd5e1">Ao salvar, o leilão sobe automaticamente para a página inicial do site.</p>
+
+    <form onsubmit="salvarLeilao(event)">
+      <label>Nome do Leilão *</label>
+      <input id="lei-nome" required placeholder="Ex: 2º Leilão Astros da Arena - Edição Especial">
+
+      <label>Cidade / Local *</label>
+      <input id="lei-cidade" required placeholder="Ex: Meridiano - SP">
+
+      <label>Status Inicial na Página Principal *</label>
+      <select id="lei-status">
+        <option value="ABERTO">🔥 Aberto Agora (Pré-Lance no Ar)</option>
+        <option value="EM_BREVE">📅 Próximo Leilão (Em Breve)</option>
+      </select>
+
+      <div class="grid-2">
+        <div>
+          <label>Data de Abertura *</label>
+          <input id="lei-abre" type="date" required>
+        </div>
+        <div>
+          <label>Data de Encerramento *</label>
+          <input id="lei-fecha" type="date" required>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Horário de Encerramento *</label>
+          <input id="lei-hora" type="time" value="20:00" required>
+        </div>
+        <div>
+          <label>Incremento Mínimo (R$) *</label>
+          <select id="lei-inc">
+            <option value="20">De R$ 20 em R$ 20</option>
+            <option value="50">De R$ 50 em R$ 50</option>
+            <option value="100" selected>De R$ 100 em R$ 100</option>
+            <option value="150">De R$ 150 em R$ 150</option>
+            <option value="200">De R$ 200 em R$ 200</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Quantidade de Parcelas *</label>
+      <input id="lei-parc" type="number" value="30" required>
+
+      <label>Imagem de Capa do Leilão (Câmera/Galeria ou deixe padrão)</label>
+      <div class="foto-box">
+        <input type="file" accept="image/*" onchange="processarCapa(this)">
+        <img id="prev-capa" class="preview-img" alt="Prévia Capa">
+        <input type="hidden" id="data-capa">
+      </div>
+
+      <button type="submit" class="btn btn-gold">PUBLICAR LEILÃO NA HOME →</button>
+      <a class="btn btn-dark" href="Administrador.html">CANCELAR</a>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
 <script>
-const sb=supabase.createClient('https://ubpsvrxtrkjukyeqdaxh.supabase.co','sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4');
-async function load(){ const {data}=await sb.from('lots').select('*').eq('status_aprovacao','aprovado').is('auction_id',null);
- document.getElementById('lista').innerHTML=!data||!data.length?'Nenhum lote aprovado solto.':data.map(l=>`<div class="lote"><input type="checkbox" value="${l.id}" class="chk"><img src="${l.foto1_url}"><div><b>${l.nome_animal}</b><br><small>${l.vendedor}</small></div></div>`).join(''); }
-async function salvar(e){ e.preventDefault();
- const {data:leilao}=await sb.from('auctions').insert({nome:nome.value,cidade:cidade.value,capa_url:capa.value,data_inicio:inicio.value,data_fim:fim.value,incremento_lance:inc.value,comissao_percent:comissao.value,prorrogacao_min:pror.value}).select().single();
- const ids=[...document.querySelectorAll('.chk:checked')].map(c=>c.value);
- for(let id of ids) await sb.from('lots').update({auction_id:leilao.id}).eq('id',id);
- alert('Leilão criado!'); location.href='index.html'; }
-load();
-</script></body></html>
+if (sessionStorage.getItem("astros_admin_ok") !== "1") {
+  alert("Acesso restrito ao administrador.");
+  window.location.href = "Administrador.html";
+}
+
+function processarCapa(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const maxW = 900;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const url = canvas.toDataURL("image/jpeg", 0.8);
+      document.getElementById("data-capa").value = url;
+      const prev = document.getElementById("prev-capa");
+      prev.src = url;
+      prev.style.display = "block";
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function salvarLeilao(e) {
+  e.preventDefault();
+  const db = getDB();
+  const novo = {
+    id: "leilao-" + Date.now(),
+    nome: document.getElementById("lei-nome").value.trim(),
+    cidade: document.getElementById("lei-cidade").value.trim(),
+    status: document.getElementById("lei-status").value,
+    dataAbertura: document.getElementById("lei-abre").value,
+    dataEncerramento: document.getElementById("lei-fecha").value,
+    horario: document.getElementById("lei-hora").value,
+    incremento: Number(document.getElementById("lei-inc").value),
+    parcelas: Number(document.getElementById("lei-parc").value) || 30,
+    capa: document.getElementById("data-capa").value || "https://unsplash.com"
+  };
+
+  db.leiloes.unshift(novo);
+  saveDB(db);
+
+  alert("Leilão criado e publicado com sucesso!");
+  window.location.href = "Administrador.html";
+}
+</script>
+</body>
+</html>
