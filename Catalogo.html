@@ -5,51 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Catálogo de Lotes - Astros da Arena</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0a1a33;color:#fff;padding-bottom:80px}
-.top{background:#071426;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #1e3a66}
-.logo{font-weight:900;font-size:20px;letter-spacing:.5px}.logo span{color:#f5c518}
-.menu-btn{font-size:28px;line-height:1;background:#0f2447;border:1px solid #1e3a66;border-radius:10px;color:#f5c518;cursor:pointer;padding:4px 12px;font-weight:900}
-.menu{display:none;background:#0f2447;padding:8px 12px;border-radius:14px;position:fixed;top:62px;right:14px;width:270px;z-index:200;border:1px solid #f5c518;box-shadow:0 12px 30px rgba(0,0,0,.65)}
-.menu a{display:block;color:#fff;text-decoration:none;padding:13px 10px;border-bottom:1px solid #1e3a66;font-weight:700;font-size:14px}
+*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
+body{background:#050b16;color:#f8fafc;padding-bottom:90px}
+.top{background:#071224;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #f5c51855}
+.logo{font-weight:900;font-size:19px;color:#fff;text-decoration:none}.logo span{color:#f5c518}
+.menu-btn{font-size:24px;background:#0f2447;border:1px solid #f5c518;border-radius:10px;color:#f5c518;cursor:pointer;padding:6px 14px;font-weight:900}
+.menu{display:none;background:#0c1d3a;padding:6px 12px;border-radius:14px;position:fixed;top:64px;right:16px;width:270px;z-index:999;border:1px solid #f5c518}
+.menu a{display:block;color:#fff;text-decoration:none;padding:14px 10px;border-bottom:1px solid #ffffff1a;font-weight:700;font-size:14px}
 .menu a:last-child{border-bottom:none}
-.sub-bar{background:#0f2447;padding:12px 14px;border-bottom:1px solid #1e3a66;display:flex;align-items:center;gap:10px}
-.sub-bar a{color:#f5c518;text-decoration:none;font-weight:900;font-size:18px}
-.sub-bar h2{margin:0;font-size:15px;line-height:1.3}
-.filtros{display:flex;gap:8px;padding:12px 14px 0;overflow-x:auto}
-.chip{background:#0f2447;color:#cbd5e1;border:1px solid #1e3a66;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.sub-bar{background:#0c1d3a;padding:14px 16px;border-bottom:1px solid #ffffff1a;display:flex;align-items:center;gap:12px}
+.sub-bar a{color:#f5c518;text-decoration:none;font-weight:900;font-size:20px;background:#162d56;padding:6px 12px;border-radius:10px}
+.sub-bar h2{font-size:16px;font-weight:900;color:#fff}
+.filtros{display:flex;gap:8px;padding:14px 14px 4px;overflow-x:auto}
+.chip{background:#0c1d3a;color:#cbd5e1;border:1px solid #ffffff22;padding:9px 15px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer}
 .chip.ativo{background:#f5c518;color:#000;border-color:#f5c518}
-.card{background:#fff;color:#0f172a;margin:14px;border-radius:16px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-.img-wrap{position:relative}
-.card img{width:100%;height:210px;object-fit:cover;display:block}
-.badge-yt{position:absolute;top:12px;right:12px;background:#dc2626;color:#fff;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:900;text-decoration:none;display:flex;align-items:center;gap:4px}
-.badge-lote{position:absolute;top:12px;left:12px;background:#071426;color:#f5c518;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:900}
+.card{background:#fff;color:#0f172a;margin:14px;border-radius:18px;overflow:hidden}
+.img-wrap{position:relative;height:215px;background:#0f2447}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.badge-yt{position:absolute;top:12px;right:12px;background:#dc2626;color:#fff;padding:6px 11px;border-radius:8px;font-size:11px;font-weight:900;text-decoration:none}
+.badge-lote{position:absolute;top:12px;left:12px;background:#071224;color:#f5c518;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:900}
 .info{padding:16px}
-.info h3{margin:0 0 4px;font-size:17px;color:#0a1a33;font-weight:900}
+.info h3{font-size:17px;color:#0a1a33;font-weight:900;margin-bottom:4px}
 .sub-info{color:#475569;font-size:13px;margin-bottom:12px}
-.lance-box{background:#f1f5f9;border-radius:12px;padding:12px;margin-bottom:12px;border-left:4px solid #16a34a}
-.lance-label{font-size:11px;font-weight:900;color:#475569;text-transform:uppercase}
+.lance-box{background:#f1f5f9;border-radius:12px;padding:12px;margin-bottom:14px;border-left:4px solid #16a34a}
 .preco{font-size:24px;font-weight:900;color:#15803d;margin:2px 0}
-.lider{font-size:12px;font-weight:700;color:#0f172a}
+.lider{font-size:12px;font-weight:800;color:#0f172a}
 .parcelas{font-size:12px;color:#64748b;margin-top:4px}
 .btn-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
-.btn{display:block;text-align:center;padding:13px 10px;border-radius:10px;font-weight:900;text-decoration:none;font-size:13px;cursor:pointer;border:none}
+.btn{display:flex;align-items:center;justify-content:center;padding:13px 10px;border-radius:11px;font-weight:900;text-decoration:none;font-size:13px;border:none;cursor:pointer}
 .btn-acomp{background:#e2e8f0;color:#0f172a}
 .btn-acomp.seguindo{background:#16a34a;color:#fff}
 .btn-gold{background:#f5c518;color:#000}
-.whats-float{position:fixed;bottom:18px;right:18px;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:90}
+.whats-float{position:fixed;bottom:20px;right:18px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:90}
 </style>
 </head>
 <body>
 
-<div id="header-container"></div>
+<div class="top">
+  <a href="Index.html" class="logo">⭐ ASTROS <span>DA ARENA</span></a>
+  <button type="button" class="menu-btn" id="btn-menu-top">⋮</button>
+</div>
+<div id="menu-dots" class="menu">
+  <a href="Index.html">🏠 Agenda de Leilões</a>
+  <a href="Catalogo.html">📋 Catálogo Geral de Lotes</a>
+  <a href="Criar-lote.html">🐂 Quero Vender</a>
+  <a href="Cadastro-comprador.html">🤠 Entrar / Cadastro</a>
+</div>
 
 <div class="sub-bar">
   <a href="Index.html">←</a>
-  <div>
-    <h2 id="titulo-leilao">Todos os Lotes Disponíveis</h2>
-    <div id="sub-leilao" style="font-size:12px;color:#cbd5e1">Selecione um animal para ver fotos, vídeo e dar lance</div>
-  </div>
+  <div><h2>Catálogo Oficial de Lotes</h2><div style="font-size:12px;color:#cbd5e1">Toque no animal para ver fotos, vídeo e dar lance</div></div>
 </div>
 
 <div class="filtros">
@@ -58,35 +63,41 @@ body{margin:0;background:#0a1a33;color:#fff;padding-bottom:80px}
   <button class="chip" onclick="filtrarCat('SEMEN', this)">🧬 Sêmen</button>
 </div>
 
-<div id="lista-lotes"><div style="margin:20px 14px;color:#cbd5e1">Carregando lotes do Supabase...</div></div>
-
-<script src="app.js"></script>
+<div id="lista-lotes"></div>
+<a id="link-whats" target="_blank" class="whats-float">💬</a>
 <script>
-document.getElementById("header-container").innerHTML = renderHeaderPublico();
+const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_KEY = "sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4";
 
-const params = new URLSearchParams(window.location.search);
-const leilaoId = params.get("leilao");
+const FOTOS_ANIMAIS = [
+  "https://pexels.com",
+  "https://pexels.com",
+  "https://pexels.com",
+  "https://pexels.com"
+];
+
+document.getElementById("link-whats").href = "https://wa.me" + encodeURIComponent("Olá! Quero tirar dúvidas sobre os lotes do leilão.");
+document.getElementById("btn-menu-top").onclick = function(e) {
+  e.stopPropagation();
+  const m = document.getElementById("menu-dots");
+  m.style.display = m.style.display === "block" ? "none" : "block";
+};
+document.onclick = function() { document.getElementById("menu-dots").style.display = "none"; };
+
+function fmtMoeda(v) {
+  return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+const LOTES_AMOSTRA = [
+  { id: "lote-101", leilao_id: "leilao-1", numero: "01", categoria: "BOVINOS", registro: "AST 0101", nome: "REI DA ARENA FIV ASTROS", raca: "Nelore / Linhagem Pulo", sexo: "MACHO", vendedor: "Fazenda Santa Fé - SP", status: "APROVADO", lance_atual: 1200, comprador_lider: "HARAS VALE VERDE", foto1: FOTOS_ANIMAIS[0], youtube_url: "https://youtube.com" },
+  { id: "lote-102", leilao_id: "leilao-1", numero: "02", categoria: "BOVINOS", registro: "AST 0204", nome: "MEDUSA FIV IMPERIAL", raca: "Gir Leiteiro PO", sexo: "FÊMEA", vendedor: "Agropecuária Imperial - SP", status: "APROVADO", lance_atual: 950, comprador_lider: "FAZENDA BOA VISTA", foto1: FOTOS_ANIMAIS[1], youtube_url: "https://youtube.com" },
+  { id: "lote-103", leilao_id: "leilao-1", numero: "03", categoria: "SEMEN", registro: "SEM 009", nome: "PACOTE 50 DOSES - TROVÃO NEGRO", raca: "Touro Campeão de Rodeio", sexo: "MACHO", vendedor: "Central Astros Genética", status: "APROVADO", lance_atual: 480, comprador_lider: "CIA RODEIO OURO", foto1: FOTOS_ANIMAIS[2], youtube_url: "https://youtube.com" },
+  { id: "lote-201", leilao_id: "leilao-2", numero: "01", categoria: "BOVINOS", registro: "AST 0310", nome: "GLADIADOR FIV BRUTO", raca: "Brahman / Rodeio", sexo: "MACHO", vendedor: "Cia Astros da Arena", status: "APROVADO", lance_atual: 1800, comprador_lider: "CIA DE RODEIO OURO", foto1: FOTOS_ANIMAIS[3], youtube_url: "https://youtube.com" }
+];
+
+const leilaoId = new URLSearchParams(window.location.search).get("leilao");
 let catAtual = "TODOS";
-let todosLeiloes = [];
-let todosLotes = [];
-
-function getAcompanhados() {
-  return JSON.parse(localStorage.getItem("astros_acompanhados") || "[]");
-}
-
-function toggleAcompanhar(loteId, btn) {
-  let lista = getAcompanhados();
-  if (lista.includes(loteId)) {
-    lista = lista.filter(id => id !== loteId);
-    btn.classList.remove("seguindo");
-    btn.textContent = "🔔 Acompanhar";
-  } else {
-    lista.push(loteId);
-    btn.classList.add("seguindo");
-    btn.textContent = "✔ Acompanhando";
-  }
-  localStorage.setItem("astros_acompanhados", JSON.stringify(lista));
-}
+let listaAtual = LOTES_AMOSTRA;
 
 function filtrarCat(cat, el) {
   catAtual = cat;
@@ -95,71 +106,50 @@ function filtrarCat(cat, el) {
   renderLotes();
 }
 
-async function iniciarCatalogo() {
-  try {
-    [todosLeiloes, todosLotes] = await Promise.all([apiGetLeiloes(), apiGetLotes()]);
-    const leilaoAtual = leilaoId ? todosLeiloes.find(l => l.id === leilaoId) : null;
-    if (leilaoAtual) {
-      document.getElementById("titulo-leilao").textContent = leilaoAtual.nome;
-      document.getElementById("sub-leilao").textContent = `${leilaoAtual.cidade} • ${leilaoAtual.status === "ENCERRADO" ? "LEILÃO ENCERRADO" : "Pré-lances abertos"}`;
-    }
-    renderLotes();
-  } catch (err) {
-    document.getElementById("lista-lotes").innerHTML = `<div style="margin:20px 14px;color:#f87171">Erro ao carregar lotes: ${err.message}</div>`;
-  }
+function toggleAcomp(id, btn) {
+  let a = JSON.parse(localStorage.getItem("astros_acomp") || "[]");
+  if (a.includes(id)) { a = a.filter(x => x !== id); btn.classList.remove("seguindo"); btn.textContent = "🔔 Acompanhar"; }
+  else { a.push(id); btn.classList.add("seguindo"); btn.textContent = "✔ Acompanhando"; }
+  localStorage.setItem("astros_acomp", JSON.stringify(a));
 }
 
 function renderLotes() {
-  let lotes = todosLotes.filter(x => x.status === "APROVADO");
-  if (leilaoId) lotes = lotes.filter(x => x.leilao_id === leilaoId);
+  let lotes = listaAtual.filter(x => x.status === "APROVADO");
+  if (leilaoId) { const f = lotes.filter(x => x.leilao_id === leilaoId); if (f.length) lotes = f; }
   if (catAtual !== "TODOS") lotes = lotes.filter(x => x.categoria === catAtual);
+  const acomp = JSON.parse(localStorage.getItem("astros_acomp") || "[]");
 
-  const acompanhados = getAcompanhados();
-
-  if (!lotes.length) {
-    document.getElementById("lista-lotes").innerHTML = `
-      <div style="margin:24px 14px;background:#0f2447;padding:20px;border-radius:14px;text-align:center;border:1px solid #1e3a66">
-        <p style="margin:0 0 12px;color:#cbd5e1">Nenhum lote publicado neste filtro ainda.</p>
-        <a href="Index.html" class="btn btn-gold" style="display:inline-block;padding:12px 20px">Voltar para Agenda</a>
-      </div>`;
-    return;
-  }
-
-  document.getElementById("lista-lotes").innerHTML = lotes.map(lote => {
-    const leilao = todosLeiloes.find(le => le.id === lote.leilao_id) || { parcelas: 30, status: "ABERTO" };
-    const parcelas = leilao.parcelas || 30;
-    const total = Number(lote.lance_atual) * parcelas;
-    const seguindo = acompanhados.includes(lote.id);
-
-    return `
-      <div class="card">
-        <div class="img-wrap">
-          <span class="badge-lote">LOTE ${lote.numero}</span>
-          ${lote.youtube_url ? `<a class="badge-yt" href="Lote.html?id=${lote.id}#video">▶ VÍDEO</a>` : ""}
-          <img src="${lote.foto1}" alt="${lote.nome}">
+  document.getElementById("lista-lotes").innerHTML = lotes.map((l, i) => {
+    const seg = acomp.includes(l.id);
+    const foto = l.foto1 || FOTOS_ANIMAIS[i % 4];
+    return `<div class="card">
+      <div class="img-wrap">
+        <span class="badge-lote">LOTE ${l.numero}</span>
+        ${l.youtube_url ? `<a class="badge-yt" href="Lote.html?id=${l.id}#video">▶ VÍDEO</a>` : ""}
+        <img src="${foto}" onerror="this.src='${FOTOS_ANIMAIS[i % 4]}'">
+      </div>
+      <div class="info">
+        <h3>LOTE ${l.numero} - ${l.registro || ""} - ${l.nome}</h3>
+        <div class="sub-info">${l.raca} • ${l.sexo} • ${l.vendedor}</div>
+        <div class="lance-box">
+          <div style="font-size:11px;font-weight:900;color:#475569">LANCE ATUAL</div>
+          <div class="preco">${fmtMoeda(l.lance_atual)}</div>
+          <div class="lider">POR - ${l.comprador_lider || "Aguardando 1º lance"}</div>
+          <div class="parcelas">${fmtMoeda(l.lance_atual)} x 30 parcelas = <strong>${fmtMoeda(Number(l.lance_atual) * 30)}</strong></div>
         </div>
-        <div class="info">
-          <h3>LOTE ${lote.numero} - ${lote.registro || ""} - ${lote.nome}</h3>
-          <div class="sub-info">${lote.raca} • ${lote.sexo} • Vendedor: ${lote.vendedor}</div>
-          <div class="lance-box">
-            <div class="lance-label">${leilao.status === "ENCERRADO" ? "Arrematado por" : "Lance Atual"}</div>
-            <div class="preco">${formatarMoeda(lote.lance_atual)}</div>
-            <div class="lider">POR - ${lote.comprador_lider || "Aguardando 1º lance"}</div>
-            <div class="parcelas">${formatarMoeda(lote.lance_atual)} x ${parcelas} parcelas = <strong>${formatarMoeda(total)}</strong></div>
-          </div>
-          <div class="btn-grid">
-            <button class="btn btn-acomp ${seguindo ? "seguindo" : ""}" onclick="toggleAcompanhar('${lote.id}', this)">
-              ${seguindo ? "✔ Acompanhando" : "🔔 Acompanhar"}
-            </button>
-            <a class="btn btn-gold" href="Lote.html?id=${lote.id}">VER LOTE COMPLETO →</a>
-          </div>
+        <div class="btn-grid">
+          <button type="button" class="btn btn-acomp ${seg ? "seguindo" : ""}" onclick="toggleAcomp('${l.id}', this)">${seg ? "✔ Acompanhando" : "🔔 Acompanhar"}</button>
+          <a class="btn btn-gold" href="Lote.html?id=${l.id}">VER LOTE COMPLETO →</a>
         </div>
       </div>
-    `;
+    </div>`;
   }).join("");
 }
 
-iniciarCatalogo();
+renderLotes();
+fetch(SUPABASE_URL + "/rest/v1/lotes?select=*&order=numero.asc", {
+  headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
+}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.length) { listaAtual = d; renderLotes(); } }).catch(() => {});
 </script>
 </body>
 </html>
