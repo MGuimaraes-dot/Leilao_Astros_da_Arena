@@ -85,7 +85,7 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66
         <input type="hidden" id="data-capa">
       </div>
 
-      <button type="submit" class="btn btn-gold">PUBLICAR LEILÃO NA HOME →</button>
+      <button type="submit" id="btn-salvar" class="btn btn-gold">PUBLICAR LEILÃO NA HOME →</button>
       <a class="btn btn-dark" href="Administrador.html">CANCELAR</a>
     </form>
   </div>
@@ -106,12 +106,12 @@ function processarCapa(input) {
     const img = new Image();
     img.onload = function() {
       const canvas = document.createElement("canvas");
-      const maxW = 900;
+      const maxW = 800;
       const scale = Math.min(1, maxW / img.width);
       canvas.width = img.width * scale;
       canvas.height = img.height * scale;
       canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      const url = canvas.toDataURL("image/jpeg", 0.8);
+      const url = canvas.toDataURL("image/jpeg", 0.78);
       document.getElementById("data-capa").value = url;
       const prev = document.getElementById("prev-capa");
       prev.src = url;
@@ -122,27 +122,34 @@ function processarCapa(input) {
   reader.readAsDataURL(file);
 }
 
-function salvarLeilao(e) {
+async function salvarLeilao(e) {
   e.preventDefault();
-  const db = getDB();
-  const novo = {
-    id: "leilao-" + Date.now(),
-    nome: document.getElementById("lei-nome").value.trim(),
-    cidade: document.getElementById("lei-cidade").value.trim(),
-    status: document.getElementById("lei-status").value,
-    dataAbertura: document.getElementById("lei-abre").value,
-    dataEncerramento: document.getElementById("lei-fecha").value,
-    horario: document.getElementById("lei-hora").value,
-    incremento: Number(document.getElementById("lei-inc").value),
-    parcelas: Number(document.getElementById("lei-parc").value) || 30,
-    capa: document.getElementById("data-capa").value || "https://unsplash.com"
-  };
+  const btn = document.getElementById("btn-salvar");
+  btn.disabled = true;
+  btn.textContent = "SALVANDO NO SUPABASE...";
 
-  db.leiloes.unshift(novo);
-  saveDB(db);
+  try {
+    const novo = {
+      id: "leilao-" + Date.now(),
+      nome: document.getElementById("lei-nome").value.trim(),
+      cidade: document.getElementById("lei-cidade").value.trim(),
+      status: document.getElementById("lei-status").value,
+      data_abertura: document.getElementById("lei-abre").value,
+      data_encerramento: document.getElementById("lei-fecha").value,
+      horario: document.getElementById("lei-hora").value,
+      incremento: Number(document.getElementById("lei-inc").value),
+      parcelas: Number(document.getElementById("lei-parc").value) || 30,
+      capa: document.getElementById("data-capa").value || "https://unsplash.com"
+    };
 
-  alert("Leilão criado e publicado com sucesso!");
-  window.location.href = "Administrador.html";
+    await apiInsertLeilao(novo);
+    alert("Leilão criado e publicado na Home com sucesso!");
+    window.location.href = "Administrador.html";
+  } catch (err) {
+    alert("Erro ao criar leilão: " + err.message);
+    btn.disabled = false;
+    btn.textContent = "PUBLICAR LEILÃO NA HOME →";
+  }
 }
 </script>
 </body>
