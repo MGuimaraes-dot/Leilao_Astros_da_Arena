@@ -4,47 +4,54 @@
 <meta charset="UTF-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leilões Astros da Arena</title>
+<title>Leilões Astros da Arena - Plataforma Oficial</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
-body{background:#050b16;color:#f8fafc;padding-bottom:90px}
-.top{background:#071224;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #f5c51855}
-.logo{font-weight:900;font-size:19px;color:#fff;text-decoration:none}.logo span{color:#f5c518}
+*{box-sizing:border-box;font-family:'Segoe UI',Roboto,Arial,sans-serif;margin:0;padding:0}
+body{background:#020617;color:#f8fafc;padding-bottom:90px}
+.app-wrap{max-width:640px;margin:0 auto;background:#060d1c;min-height:100vh;box-shadow:0 0 50px rgba(0,0,0,.85);border-left:1px solid #ffffff0d;border-right:1px solid #ffffff0d}
+.top{background:#071224;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #f5c51844}
+.logo{font-weight:900;font-size:19px;letter-spacing:.5px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:6px}.logo span{color:#f5c518}
 .menu-btn{font-size:24px;background:#0f2447;border:1px solid #f5c518;border-radius:10px;color:#f5c518;cursor:pointer;padding:6px 14px;font-weight:900}
-.menu{display:none;background:#0c1d3a;padding:6px 12px;border-radius:14px;position:fixed;top:64px;right:16px;width:270px;z-index:999;border:1px solid #f5c518}
+.menu{display:none;background:#0c1d3a;padding:6px 12px;border-radius:14px;position:fixed;top:64px;right:18px;width:275px;z-index:999;border:1px solid #f5c518;box-shadow:0 16px 36px rgba(0,0,0,.9)}
 .menu a{display:block;color:#fff;text-decoration:none;padding:14px 10px;border-bottom:1px solid #ffffff1a;font-weight:700;font-size:14px}
 .menu a:last-child{border-bottom:none}
-.hero{position:relative;margin:14px;border-radius:20px;overflow:hidden;border:1px solid #f5c51888;min-height:285px;display:flex;flex-direction:column;justify-content:flex-end;background:#0f2447}
+.hero{position:relative;margin:14px;border-radius:20px;overflow:hidden;border:1px solid #f5c51888;min-height:280px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(circle at 75% 20%,#1e3a8a 0%,#0b1936 55%,#040914 100%)}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.hero-grad{position:absolute;inset:0;background:linear-gradient(to top,#050b16 18%,#050b1688 60%,#050b1622 100%);z-index:2}
-.hero-content{position:relative;z-index:3;padding:20px 16px}
-.badge-hero{background:#f5c518;color:#000;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:900;display:inline-block;margin-bottom:8px}
-.hero-content h1{font-size:26px;font-weight:900;margin-bottom:6px}.hero-content h1 span{color:#f5c518}
-.hero-content p{color:#e2e8f0;font-size:13px;line-height:1.4}
-.sec-header{margin:22px 16px 12px;display:flex;align-items:center;justify-content:space-between}
-.sec-title{font-size:16px;font-weight:900;color:#f5c518;text-transform:uppercase}
-.leilao-card{background:#0c1d3a;margin:0 14px 18px;border-radius:18px;overflow:hidden;border:1px solid #ffffff22}
-.img-container{position:relative;height:195px;background:#132a52}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to top,#040914 18%,#04091488 58%,#04091411 100%);z-index:2}
+.hero-content{position:relative;z-index:3;padding:22px 18px}
+.badge-hero{background:linear-gradient(90deg,#f5c518,#eab308);color:#000;padding:5px 12px;border-radius:20px;font-size:11px;font-weight:900;letter-spacing:.5px;display:inline-block;margin-bottom:10px}
+.hero-content h1{font-size:27px;font-weight:900;line-height:1.15;margin-bottom:8px}.hero-content h1 span{color:#f5c518}
+.hero-content p{color:#e2e8f0;font-size:13.5px;line-height:1.45}
+.sec-header{margin:24px 16px 12px;display:flex;align-items:center;justify-content:space-between}
+.sec-title{font-size:16px;font-weight:900;color:#f5c518;text-transform:uppercase;letter-spacing:.4px}
+.leilao-card{background:#0c1d3a;margin:0 14px 18px;border-radius:18px;overflow:hidden;border:1px solid #ffffff22;box-shadow:0 10px 25px rgba(0,0,0,.45)}
+.img-container{position:relative;height:200px;background:linear-gradient(135deg,#172f5c,#09152b)}
 .img-container img{width:100%;height:100%;object-fit:cover;display:block}
-.tag-float{position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:900}
+.tag-float{position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:900;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 .tag-aberto{background:#16a34a;color:#fff}
 .tag-breve{background:#071426;color:#f5c518;border:1px solid #f5c518}
 .tag-encerrado{background:#dc2626;color:#fff}
-.leilao-body{padding:16px}
-.leilao-body h3{font-size:18px;font-weight:900;margin-bottom:10px;color:#fff}
+.lotes-pill{position:absolute;bottom:12px;right:12px;background:#071426ee;color:#f5c518;padding:5px 11px;border-radius:8px;font-size:12px;font-weight:800;border:1px solid #f5c51855;z-index:2}
+.leilao-body{padding:18px}
+.leilao-body h3{font-size:18px;font-weight:900;line-height:1.3;margin-bottom:10px;color:#fff}
 .meta{color:#cbd5e1;font-size:13px;margin-bottom:6px}
+.meta strong{color:#fff}
 .btn-row{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;margin-top:14px}
-.btn{display:flex;align-items:center;justify-content:center;padding:14px 10px;border-radius:12px;font-weight:900;text-decoration:none;font-size:13px;border:none}
-.btn-gold{background:#f5c518;color:#000}
-.btn-dark{background:#162d56;color:#fff}
-.whats-float{position:fixed;bottom:20px;right:18px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:90}
-footer{text-align:center;color:#64748b;font-size:12px;padding:24px 16px;border-top:1px solid #ffffff14;margin-top:28px}
+.btn{display:flex;align-items:center;justify-content:center;padding:14px 10px;border-radius:12px;font-weight:900;text-decoration:none;font-size:13px;border:none;cursor:pointer}
+.btn-gold{background:linear-gradient(135deg,#f5c518,#d97706);color:#000}
+.btn-dark{background:#162d56;color:#fff;border:1px solid #ffffff1f}
+.whats-float{position:fixed;bottom:20px;right:18px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 8px 22px rgba(37,211,102,0.45);z-index:90}
+footer{text-align:center;color:#64748b;font-size:12px;padding:24px 16px;border-top:1px solid #ffffff14;margin-top:28px;line-height:1.6}
 </style>
 </head>
 <body>
+<div class="app-wrap">
 <div class="top">
   <a href="Index.html" class="logo">⭐ ASTROS <span>DA ARENA</span></a>
-  <button type="button" class="menu-btn" id="btn-menu-top">⋮</button>
+  <div style="display:flex;align-items:center;gap:10px">
+    <span id="user-greeting" style="font-size:12px;color:#f5c518;font-weight:700"></span>
+    <button type="button" class="menu-btn" id="btn-menu-top">⋮</button>
+  </div>
 </div>
 <div id="menu-dots" class="menu">
   <a href="Index.html">🏠 Agenda de Leilões</a>
@@ -53,7 +60,7 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:24px 16px;border-t
   <a href="Cadastro-comprador.html">🤠 Entrar / Criar Cadastro</a>
 </div>
 <div class="hero">
-  <img class="hero-bg" src="https://pexels.com" alt="Astros da Arena">
+  <img class="hero-bg" id="hero-img" alt="Astros da Arena">
   <div class="hero-grad"></div>
   <div class="hero-content">
     <span class="badge-hero">★ PLATAFORMA OFICIAL DE LEILÕES</span>
@@ -66,17 +73,26 @@ footer{text-align:center;color:#64748b;font-size:12px;padding:24px 16px;border-t
 <div id="sec-breve" style="display:none"><div class="sec-header"><div class="sec-title">📅 Próximos Leilões</div></div><div id="lista-breve"></div></div>
 <div id="sec-encerrados" style="display:none"><div class="sec-header"><div class="sec-title" style="color:#f87171">🔒 Leilões Encerrados</div></div><div id="lista-encerrados"></div></div>
 <a href="https://wa.me" target="_blank" class="whats-float">💬</a>
-<footer><strong>LEILÕES ASTROS DA ARENA</strong><br>Meridiano - SP | © 2026</footer>
+<footer><strong style="color:#cbd5e1">LEILÕES ASTROS DA ARENA</strong><br>Meridiano - SP | Atendimento Oficial<br>© 2026 - Todos os direitos reservados</footer>
+</div>
 <script>
 const SUPABASE_URL = "https://supabase.co";
 const SUPABASE_KEY = "sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4";
 
-const FOTOS_TOUROS = [
-  "https://pexels.com",
-  "https://pexels.com",
-  "https://pexels.com",
-  "https://pexels.com"
+// Arte embutida offline-first (nunca falha e é substituída automaticamente pelas fotos enviadas no Admin)
+function gerarCapaSvg(titulo, cor1, cor2) {
+  const svg = '<svg xmlns="http://w3.org" width="800" height="400" viewBox="0 0 800 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="' + cor1 + '"/><stop offset="100%" stop-color="' + cor2 + '"/></linearGradient></defs><rect width="800" height="400" fill="url(#g)"/><circle cx="650" cy="90" r="140" fill="#f5c518" fill-opacity="0.12"/><circle cx="140" cy="340" r="180" fill="#f5c518" fill-opacity="0.08"/><text x="50%" y="44%" text-anchor="middle" fill="#f5c518" font-family="Arial,sans-serif" font-weight="900" font-size="30" letter-spacing="3">ASTROS DA ARENA</text><text x="50%" y="56%" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="700" font-size="18" opacity="0.9">' + titulo + '</text></svg>';
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+const CAPAS_PADRAO = [
+  gerarCapaSvg("GENÉTICA DE RODEIO & ELITE", "#1e3a8a", "#071224"),
+  gerarCapaSvg("TOUROS DE PULO & REPRODUTORES PO", "#1e293b", "#09152b"),
+  gerarCapaSvg("LINHAGEM CAMPEÃ DE ARENA", "#172554", "#050b16"),
+  gerarCapaSvg("EDIÇÃO OURO • PRÉ-LANCES ABERTOS", "#0f2447", "#030712")
 ];
+
+document.getElementById("hero-img").src = CAPAS_PADRAO[0];
 
 document.getElementById("btn-menu-top").onclick = function(e) {
   e.stopPropagation();
@@ -84,6 +100,17 @@ document.getElementById("btn-menu-top").onclick = function(e) {
   m.style.display = m.style.display === "block" ? "none" : "block";
 };
 document.onclick = function() { document.getElementById("menu-dots").style.display = "none"; };
+
+function atualizarMenu() {
+  try {
+    const raw = localStorage.getItem("astros_usuario_logado");
+    const u = raw ? JSON.parse(raw) : null;
+    if (u) {
+      document.getElementById("user-greeting").textContent = "Olá, " + u.nome.split(" ")[0];
+      document.getElementById("menu-dots").innerHTML = '<a href="Index.html">🏠 Agenda de Leilões</a><a href="Catalogo.html">📋 Catálogo Geral de Lotes</a><a href="Criar-lote.html">🐂 Quero Vender (Cadastrar Animal)</a><a href="Cadastro-comprador.html">👤 Minha Conta (' + u.perfil + ')</a><a href="#" onclick="localStorage.removeItem(\'astros_usuario_logado\');location.reload();" style="color:#f87171">🚪 Sair da Conta</a>';
+    }
+  } catch (e) {}
+}
 
 function fmtData(iso) {
   if (!iso) return "";
@@ -97,32 +124,53 @@ function diaMais(n) {
 }
 
 const AMOSTRA = [
-  { id: "leilao-1", nome: "1º Leilão Astros da Arena - Genética de Rodeio", cidade: "Meridiano - SP", status: "ABERTO", data_abertura: diaMais(-2), data_encerramento: diaMais(3), horario: "20:00", capa: FOTOS_TOUROS[0] },
-  { id: "leilao-2", nome: "Leilão Especial Touros de Pulo & Reprodutores", cidade: "São José do Rio Preto - SP", status: "ABERTO", data_abertura: diaMais(-1), data_encerramento: diaMais(4), horario: "20:30", capa: FOTOS_TOUROS[1] },
-  { id: "leilao-3", nome: "Leilão Reserva Astros da Arena - Linhagem Campeã", cidade: "Barretos - SP", status: "ABERTO", data_abertura: diaMais(-1), data_encerramento: diaMais(6), horario: "20:00", capa: FOTOS_TOUROS[2] },
-  { id: "leilao-4", nome: "Mega Leilão Nacional Astros da Arena - Ouro", cidade: "Uberaba - MG", status: "ABERTO", data_abertura: diaMais(0), data_encerramento: diaMais(10), horario: "19:30", capa: FOTOS_TOUROS[3] }
+  { id: "leilao-1", nome: "1º Leilão Astros da Arena - Genética de Rodeio", cidade: "Meridiano - SP", status: "ABERTO", data_abertura: diaMais(-2), data_encerramento: diaMais(3), horario: "20:00" },
+  { id: "leilao-2", nome: "Leilão Especial Touros de Pulo & Reprodutores", cidade: "São José do Rio Preto - SP", status: "ABERTO", data_abertura: diaMais(-1), data_encerramento: diaMais(4), horario: "20:30" },
+  { id: "leilao-3", nome: "Leilão Reserva Astros da Arena - Linhagem Campeã", cidade: "Barretos - SP", status: "ABERTO", data_abertura: diaMais(-1), data_encerramento: diaMais(6), horario: "20:00" },
+  { id: "leilao-4", nome: "Mega Leilão Nacional Astros da Arena - Ouro", cidade: "Uberaba - MG", status: "ABERTO", data_abertura: diaMais(0), data_encerramento: diaMais(10), horario: "19:30" }
 ];
 
-function cardHtml(l, idx, tipo) {
-  const foto = (l.capa && l.capa.includes("pexels")) ? l.capa : FOTOS_TOUROS[idx % 4];
+function cardHtml(l, idx, tipo, qtdLotes) {
+  const foto = (l.capa && l.capa.startsWith("data:image")) ? l.capa : CAPAS_PADRAO[idx % 4];
   const tag = tipo === "ABERTO" ? '<span class="tag-float tag-aberto">● PRÉ-LANCE NO AR</span>' : tipo === "EM_BREVE" ? '<span class="tag-float tag-breve">⏳ EM BREVE</span>' : '<span class="tag-float tag-encerrado">🔒 ENCERRADO</span>';
-  return '<div class="leilao-card"><div class="img-container">' + tag + '<img src="' + foto + '"></div><div class="leilao-body"><h3>' + l.nome + '</h3><div class="meta">📍 Local: <strong>' + l.cidade + '</strong></div><div class="meta">⏰ ' + (tipo === "EM_BREVE" ? "Abre" : "Encerra") + ': <strong>' + fmtData(tipo === "EM_BREVE" ? l.data_abertura : l.data_encerramento) + ' às ' + l.horario + '</strong></div><div class="btn-row"><a class="btn btn-dark" href="Catalogo.html?leilao=' + l.id + '">📋 CATÁLOGO</a><a class="btn btn-gold" href="Catalogo.html?leilao=' + l.id + '">VER LOTES →</a></div></div></div>';
+  const pill = '<span class="lotes-pill">🐂 ' + qtdLotes + ' lotes</span>';
+  return '<div class="leilao-card"><div class="img-container">' + tag + pill + '<img src="' + foto + '"></div><div class="leilao-body"><h3>' + l.nome + '</h3><div class="meta">📍 Local: <strong>' + l.cidade + '</strong></div><div class="meta">⏰ ' + (tipo === "EM_BREVE" ? "Abre" : "Encerra") + ': <strong>' + fmtData(tipo === "EM_BREVE" ? l.data_abertura : l.data_encerramento) + ' às ' + l.horario + '</strong></div><div class="btn-row"><a class="btn btn-dark" href="Catalogo.html?leilao=' + l.id + '">📋 CATÁLOGO</a><a class="btn btn-gold" href="Catalogo.html?leilao=' + l.id + '">VER LOTES →</a></div></div></div>';
 }
 
-function desenhar(lista) {
-  const ab = lista.filter(x => x.status === "ABERTO");
-  const br = lista.filter(x => x.status === "EM_BREVE");
-  const en = lista.filter(x => x.status === "ENCERRADO");
-  document.getElementById("lista-abertos").innerHTML = ab.map((l, i) => cardHtml(l, i, "ABERTO")).join("");
-  if (br.length) { document.getElementById("sec-breve").style.display = "block"; document.getElementById("lista-breve").innerHTML = br.map((l, i) => cardHtml(l, i, "EM_BREVE")).join(""); }
-  if (en.length) { document.getElementById("sec-encerrados").style.display = "block"; document.getElementById("lista-encerrados").innerHTML = en.map((l, i) => cardHtml(l, i, "ENCERRADO")).join(""); }
+function desenhar(lista, lotes) {
+  const agora = new Date();
+  const processados = lista.map(l => {
+    if (l.status === "ABERTO" && l.data_encerramento) {
+      const fim = new Date(l.data_encerramento + "T" + (l.horario || "23:59") + ":00");
+      if (agora >= fim) l.status = "ENCERRADO";
+    }
+    return l;
+  }).filter(l => l.status !== "ARQUIVADO");
+
+  const contar = (id) => {
+    if (!lotes || !lotes.length) return 3;
+    const n = lotes.filter(x => x.leilao_id === id && x.status === "APROVADO").length;
+    return n || 1;
+  };
+
+  const ab = processados.filter(x => x.status === "ABERTO");
+  const br = processados.filter(x => x.status === "EM_BREVE");
+  const en = processados.filter(x => x.status === "ENCERRADO");
+
+  document.getElementById("lista-abertos").innerHTML = ab.map((l, i) => cardHtml(l, i, "ABERTO", contar(l.id))).join("");
+  if (br.length) { document.getElementById("sec-breve").style.display = "block"; document.getElementById("lista-breve").innerHTML = br.map((l, i) => cardHtml(l, i, "EM_BREVE", contar(l.id))).join(""); }
+  if (en.length) { document.getElementById("sec-encerrados").style.display = "block"; document.getElementById("lista-encerrados").innerHTML = en.map((l, i) => cardHtml(l, i, "ENCERRADO", contar(l.id))).join(""); }
 }
 
-desenhar(AMOSTRA);
+atualizarMenu();
+desenhar(AMOSTRA, []);
 
-fetch(SUPABASE_URL + "/rest/v1/leiloes?select=*&order=criado_em.desc", {
-  headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
-}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.length) desenhar(d); }).catch(() => {});
+Promise.all([
+  fetch(SUPABASE_URL + "/rest/v1/leiloes?select=*&order=criado_em.desc", { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY } }).then(r => r.ok ? r.json() : null),
+  fetch(SUPABASE_URL + "/rest/v1/lotes?select=id,leilao_id,status", { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY } }).then(r => r.ok ? r.json() : [])
+]).then(([leiloes, lotes]) => {
+  if (leiloes && leiloes.length) desenhar(leiloes, lotes || []);
+}).catch(() => {});
 </script>
 </body>
 </html>
