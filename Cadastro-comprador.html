@@ -5,115 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cadastro e Acesso - Astros da Arena</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0a1a33;color:#fff;padding-bottom:80px}
-.top{background:#071426;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #1e3a66}
-.logo{font-weight:900;font-size:20px;letter-spacing:.5px}.logo span{color:#f5c518}
-.menu-btn{font-size:28px;line-height:1;background:#0f2447;border:1px solid #1e3a66;border-radius:10px;color:#f5c518;cursor:pointer;padding:4px 12px;font-weight:900}
-.menu{display:none;background:#0f2447;padding:8px 12px;border-radius:14px;position:fixed;top:62px;right:14px;width:270px;z-index:200;border:1px solid #f5c518;box-shadow:0 12px 30px rgba(0,0,0,.65)}
-.menu a{display:block;color:#fff;text-decoration:none;padding:13px 10px;border-bottom:1px solid #1e3a66;font-weight:700;font-size:14px}
+*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
+body{background:#050b16;color:#f8fafc;padding-bottom:90px}
+.top{background:#071224;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #f5c51855}
+.logo{font-weight:900;font-size:19px;color:#fff;text-decoration:none}.logo span{color:#f5c518}
+.menu-btn{font-size:24px;background:#0f2447;border:1px solid #f5c518;border-radius:10px;color:#f5c518;cursor:pointer;padding:6px 14px;font-weight:900}
+.menu{display:none;background:#0c1d3a;padding:6px 12px;border-radius:14px;position:fixed;top:64px;right:16px;width:270px;z-index:999;border:1px solid #f5c518}
+.menu a{display:block;color:#fff;text-decoration:none;padding:14px 10px;border-bottom:1px solid #ffffff1a;font-weight:700;font-size:14px}
 .menu a:last-child{border-bottom:none}
 .box{padding:14px}
-.card{background:#0f2447;border-radius:16px;padding:18px;border:1px solid #1e3a66;margin-bottom:14px}
+.card{background:#0c1d3a;border-radius:16px;padding:18px;border:1px solid #ffffff1f;margin-bottom:14px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.tab-btn{padding:12px;border-radius:10px;border:1px solid #1e3a66;background:#071426;color:#cbd5e1;font-weight:900;cursor:pointer;font-size:13px}
-.tab-btn.ativo{background:#f5c518;color:#000;border-color:#f5c518}
+.tab-btn{padding:12px;border-radius:10px;border:1px solid #ffffff22;background:#071224;color:#cbd5e1;font-weight:900;cursor:pointer;font-size:13px}
+.tab-btn.ativo{background:#f5c518;color:#000}
 label{font-size:12px;color:#cbd5e1;display:block;margin-top:12px;font-weight:700}
-input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66;background:#071426;color:#fff;margin-top:5px;font-size:15px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #ffffff22;background:#071224;color:#fff;margin-top:5px;font-size:15px}
 .btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-weight:900;text-decoration:none;margin-top:16px;border:none;cursor:pointer;font-size:15px}
 .btn-gold{background:#f5c518;color:#000}
-.btn-dark{background:#1e3a66;color:#fff}
-.whats-float{position:fixed;bottom:18px;right:18px;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:90}
+.btn-dark{background:#162d56;color:#fff}
 </style>
 </head>
 <body>
 
-<div id="header-container"></div>
+<div class="top">
+  <a href="Index.html" class="logo">⭐ ASTROS <span>DA ARENA</span></a>
+  <button type="button" class="menu-btn" id="btn-menu">⋮</button>
+</div>
+<div id="menu-dots" class="menu">
+  <a href="Index.html">🏠 Agenda de Leilões</a>
+  <a href="Catalogo.html">📋 Catálogo Geral de Lotes</a>
+  <a href="Criar-lote.html">🐂 Quero Vender</a>
+  <a href="Cadastro-comprador.html">🤠 Entrar / Cadastro</a>
+</div>
 
 <div class="box">
   <div id="area-logado" style="display:none" class="card">
-    <h2 style="margin:0 0 8px;color:#f5c518">👤 Minha Conta Ativa</h2>
-    <div id="dados-usuario" style="font-size:14px;line-height:1.6;color:#cbd5e1"></div>
-    <a class="btn btn-gold" href="Catalogo.html">🐂 IR PARA O CATÁLOGO E DAR LANCES</a>
-    <a class="btn btn-dark" href="Criar-lote.html">➕ CADASTRAR ANIMAL PARA VENDA</a>
-    <button class="btn" style="background:#7f1d1d;color:#fff" onclick="sairConta(event)">🚪 SAIR DA CONTA</button>
+    <h2 style="color:#f5c518;margin-bottom:8px">👤 Minha Conta Ativa</h2>
+    <div id="dados-usuario" style="font-size:14px;line-height:1.7;color:#cbd5e1"></div>
+    <a class="btn btn-gold" href="Catalogo.html">🐂 IR PARA O CATÁLOGO</a>
+    <a class="btn btn-dark" href="Criar-lote.html">➕ CADASTRAR ANIMAL</a>
+    <button type="button" class="btn" style="background:#7f1d1d;color:#fff" onclick="sairConta()">🚪 SAIR DA CONTA</button>
   </div>
 
   <div id="area-auth" class="card">
     <div class="tabs">
-      <button class="tab-btn ativo" id="tab-cad" onclick="mudarAba('cad')">📝 CRIAR CADASTRO</button>
-      <button class="tab-btn" id="tab-log" onclick="mudarAba('log')">🔑 JÁ TENHO CONTA</button>
+      <button type="button" class="tab-btn ativo" id="tab-cad" onclick="mudarAba('cad')">📝 CRIAR CADASTRO</button>
+      <button type="button" class="tab-btn" id="tab-log" onclick="mudarAba('log')">🔑 JÁ TENHO CONTA</button>
     </div>
 
     <form id="form-cadastro" onsubmit="salvarCadastro(event)">
-      <h2 style="margin:0 0 4px;font-size:19px">Cadastro Oficial de Participante</h2>
-      <p style="margin:0 0 10px;font-size:13px;color:#cbd5e1">Preencha seus dados para habilitar lances e vendas na plataforma.</p>
-
-      <label>Perfil de Participação *</label>
-      <select id="cad-perfil" required>
-        <option value="Comprador e Vendedor">Quero Comprar e Vender</option>
-        <option value="Comprador">Sou Comprador (Quero Dar Lances)</option>
-        <option value="Vendedor">Sou Vendedor (Quero Anunciar Lotes)</option>
-      </select>
-
-      <label>Nome Completo ou Razão Social *</label>
-      <input id="cad-nome" required placeholder="Ex: João da Silva">
-
-      <label>CPF ou CNPJ *</label>
-      <input id="cad-doc" required placeholder="000.000.000-00">
-
-      <label>WhatsApp / Celular com DDD *</label>
-      <input id="cad-whats" required placeholder="(17) 99999-9999">
-
-      <label>Nome da Fazenda / Haras / Propriedade *</label>
-      <input id="cad-fazenda" required placeholder="Ex: Fazenda Santa Fé">
-
-      <label>Cidade / UF *</label>
-      <input id="cad-cidade" required placeholder="Ex: Meridiano - SP">
-
-      <label>Inscrição Estadual / Produtor Rural (Opcional)</label>
-      <input id="cad-ie" placeholder="Número da inscrição">
-
-      <label>Crie uma Senha de Acesso *</label>
-      <input id="cad-senha" type="password" required placeholder="Mínimo 4 caracteres">
-
-      <button type="submit" id="btn-cad" class="btn btn-gold">CONCLUIR CADASTRO E LIBERAR ACESSO →</button>
+      <label>Perfil *</label>
+      <select id="cad-perfil"><option value="Comprador e Vendedor">Comprar e Vender</option><option value="Comprador">Sou Comprador</option><option value="Vendedor">Sou Vendedor</option></select>
+      <label>Nome Completo *</label><input id="cad-nome" required placeholder="Seu nome completo">
+      <label>CPF ou CNPJ *</label><input id="cad-doc" required placeholder="000.000.000-00">
+      <label>WhatsApp com DDD *</label><input id="cad-whats" required placeholder="(17) 99999-9999">
+      <label>Fazenda / Haras *</label><input id="cad-fazenda" required placeholder="Nome da propriedade">
+      <label>Cidade / UF *</label><input id="cad-cidade" required placeholder="Ex: Meridiano - SP">
+      <label>Inscrição Estadual (Opcional)</label><input id="cad-ie" placeholder="Opcional">
+      <label>Senha *</label><input id="cad-senha" type="password" required placeholder="Crie uma senha">
+      <button type="submit" id="btn-cad" class="btn btn-gold">CONCLUIR CADASTRO →</button>
     </form>
 
     <form id="form-login" style="display:none" onsubmit="fazerLogin(event)">
-      <h2 style="margin:0 0 4px;font-size:19px">Entrar na Minha Conta</h2>
-      <p style="margin:0 0 10px;font-size:13px;color:#cbd5e1">Informe seu WhatsApp ou CPF/CNPJ e sua senha.</p>
-
-      <label>WhatsApp ou CPF/CNPJ *</label>
-      <input id="log-id" required placeholder="(17) 99999-9999 ou CPF">
-
-      <label>Senha *</label>
-      <input id="log-senha" type="password" required placeholder="Sua senha">
-
+      <label>WhatsApp ou CPF/CNPJ *</label><input id="log-id" required placeholder="(17) 99999-9999">
+      <label>Senha *</label><input id="log-senha" type="password" required placeholder="Sua senha">
       <button type="submit" id="btn-log" class="btn btn-gold">ENTRAR AGORA →</button>
     </form>
   </div>
 </div>
-
-<script src="app.js"></script>
 <script>
-document.getElementById("header-container").innerHTML = renderHeaderPublico();
+const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_KEY = "sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4";
 
-const params = new URLSearchParams(window.location.search);
-const redirectUrl = params.get("redirect");
-const userAtual = getUsuarioLogado();
+document.getElementById("btn-menu").onclick = function(e) {
+  e.stopPropagation();
+  const m = document.getElementById("menu-dots");
+  m.style.display = m.style.display === "block" ? "none" : "block";
+};
+document.onclick = function() { document.getElementById("menu-dots").style.display = "none"; };
+
+const redirectUrl = new URLSearchParams(window.location.search).get("redirect");
+const rawUser = localStorage.getItem("astros_usuario_logado");
+const userAtual = rawUser ? JSON.parse(rawUser) : null;
 
 if (userAtual) {
   document.getElementById("area-auth").style.display = "none";
   document.getElementById("area-logado").style.display = "block";
-  document.getElementById("dados-usuario").innerHTML = `
-    <strong>Nome:</strong> ${userAtual.nome}<br>
-    <strong>Fazenda/Haras:</strong> ${userAtual.fazenda}<br>
-    <strong>CPF/CNPJ:</strong> ${userAtual.doc}<br>
-    <strong>WhatsApp:</strong> ${userAtual.whatsapp}<br>
-    <strong>Cidade:</strong> ${userAtual.cidade}<br>
-    <strong>Perfil:</strong> ${userAtual.perfil}
-  `;
+  document.getElementById("dados-usuario").innerHTML = "Nome: <strong>" + userAtual.nome + "</strong><br>Fazenda: " + userAtual.fazenda + "<br>WhatsApp: " + userAtual.whatsapp + "<br>Cidade: " + userAtual.cidade;
+}
+
+function sairConta() {
+  localStorage.removeItem("astros_usuario_logado");
+  window.location.href = "Index.html";
 }
 
 function mudarAba(aba) {
@@ -127,30 +110,32 @@ async function salvarCadastro(e) {
   e.preventDefault();
   const btn = document.getElementById("btn-cad");
   btn.disabled = true;
-  btn.textContent = "SALVANDO NO SUPABASE...";
-
+  btn.textContent = "SALVANDO...";
+  const novo = {
+    id: "usr-" + Date.now(),
+    perfil: document.getElementById("cad-perfil").value,
+    nome: document.getElementById("cad-nome").value.trim(),
+    doc: document.getElementById("cad-doc").value.trim(),
+    whatsapp: document.getElementById("cad-whats").value.trim(),
+    fazenda: document.getElementById("cad-fazenda").value.trim(),
+    cidade: document.getElementById("cad-cidade").value.trim(),
+    ie: document.getElementById("cad-ie").value.trim(),
+    senha: document.getElementById("cad-senha").value.trim()
+  };
   try {
-    const novo = {
-      id: "usr-" + Date.now(),
-      perfil: document.getElementById("cad-perfil").value,
-      nome: document.getElementById("cad-nome").value.trim(),
-      doc: document.getElementById("cad-doc").value.trim(),
-      whatsapp: document.getElementById("cad-whats").value.trim(),
-      fazenda: document.getElementById("cad-fazenda").value.trim(),
-      cidade: document.getElementById("cad-cidade").value.trim(),
-      ie: document.getElementById("cad-ie").value.trim(),
-      senha: document.getElementById("cad-senha").value.trim()
-    };
-
-    await apiInsertUsuario(novo);
-    setUsuarioLogado(novo);
-
-    alert("Cadastro realizado com sucesso! Seu acesso está liberado.");
+    const res = await fetch(SUPABASE_URL + "/rest/v1/usuarios", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify(novo)
+    });
+    if (!res.ok) throw new Error(await res.text());
+    localStorage.setItem("astros_usuario_logado", JSON.stringify(novo));
+    alert("Cadastro realizado com sucesso!");
     window.location.href = redirectUrl || "Index.html";
   } catch (err) {
-    alert("Erro ao salvar cadastro: " + err.message);
+    alert("Erro: " + err.message);
     btn.disabled = false;
-    btn.textContent = "CONCLUIR CADASTRO E LIBERAR ACESSO →";
+    btn.textContent = "CONCLUIR CADASTRO →";
   }
 }
 
@@ -158,25 +143,20 @@ async function fazerLogin(e) {
   e.preventDefault();
   const btn = document.getElementById("btn-log");
   btn.disabled = true;
-  btn.textContent = "VERIFICANDO...";
-
+  btn.textContent = "ENTRANDO...";
+  const id = encodeURIComponent(document.getElementById("log-id").value.trim());
+  const senha = encodeURIComponent(document.getElementById("log-senha").value.trim());
   try {
-    const id = document.getElementById("log-id").value.trim();
-    const senha = document.getElementById("log-senha").value.trim();
-    const encontrado = await apiLoginUsuario(id, senha);
-
-    if (!encontrado) {
-      alert("Dados não encontrados ou senha incorreta. Verifique ou crie um novo cadastro.");
-      btn.disabled = false;
-      btn.textContent = "ENTRAR AGORA →";
-      return;
-    }
-
-    setUsuarioLogado(encontrado);
-    alert(`Bem-vindo de volta, ${encontrado.nome}!`);
+    const res = await fetch(SUPABASE_URL + "/rest/v1/usuarios?or=(whatsapp.eq." + id + ",doc.eq." + id + ")&senha=eq." + senha + "&select=*", {
+      headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
+    });
+    const lista = res.ok ? await res.json() : [];
+    if (!lista.length) { alert("Dados não encontrados ou senha incorreta."); btn.disabled = false; btn.textContent = "ENTRAR AGORA →"; return; }
+    localStorage.setItem("astros_usuario_logado", JSON.stringify(lista[0]));
+    alert("Bem-vindo, " + lista[0].nome + "!");
     window.location.href = redirectUrl || "Index.html";
   } catch (err) {
-    alert("Erro ao entrar: " + err.message);
+    alert("Erro: " + err.message);
     btn.disabled = false;
     btn.textContent = "ENTRAR AGORA →";
   }
