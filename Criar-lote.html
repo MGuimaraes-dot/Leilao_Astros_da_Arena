@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cadastrar Lote</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>body{font-family:Arial;background:#f8fafc;padding:16px}form{background:#fff;padding:18px;border-radius:16px;max-width:560px;margin:0 auto}input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:11px;margin:6px 0;box-sizing:border-box}label{font-weight:700;font-size:13px}button{width:100%;padding:16px;background:#16a34a;color:#fff;border:0;border-radius:13px;font-weight:900;font-size:16px;margin-top:12px}h3{margin-top:22px;border-top:1px solid #eee;padding-top:14px}</style></head>
+<body><form onsubmit="salvar(event)"><h2>➕ Cadastrar Lote</h2><p>Você cria, o admin aprova.</p>
+<label>Categoria*</label><select id="categoria" required><option value="bovinos">BOVINOS</option><option value="semen">SÊMEN</option></select>
+<label>Nome do animal*</label><input id="nome_animal" required>
+<label>Vendedor / Fazenda*</label><input id="vendedor" required>
+<label>Raça*</label><input id="raca" required value="GIR"><label>Sexo</label><select id="sexo"><option>FÊMEA</option><option>MACHO</option></select>
+<label>Nascimento</label><input id="nasc" type="date"><label>Registro</label><input id="registro">
+<label>Foto 1 - Ângulo 1*</label><input id="foto1" required><label>Foto 2 - Ângulo 2*</label><input id="foto2" required>
+<label>Imagem de capa do vídeo*</label><input id="capa" required><label>ID do vídeo YouTube*</label><input id="yt" required>
+<h3>🧬 Genealogia</h3>
+<label>PAI - Nome*</label><input id="pai" required><label>PAI - PTA</label><input id="pai_pta"><label>PAI - Lactação</label><input id="pai_lact">
+<label>MÃE - Nome*</label><input id="mae" required><label>MÃE - PTA</label><input id="mae_pta"><label>MÃE - Lactação</label><input id="mae_lact">
+<label>AVÔ PATERNO</label><input id="avo_pp"><label>AVÓ PATERNA</label><input id="avo_mp"><label>AVÔ MATERNO</label><input id="avo_pm"><label>AVÓ MATERNA</label><input id="avo_mm">
+<label>GPTA</label><input id="gpta"><label>IPGL</label><input id="ipgl"><label>A2A2</label><input id="a2a2"><label>Lactação</label><input id="lactacao">
+<label>Comentários</label><textarea id="comentarios" rows="4"></textarea>
+<button>ENVIAR PARA APROVAÇÃO</button></form>
+<script>
+const sb=supabase.createClient('https://ubpsvrxtrkjukyeqdaxh.supabase.co','sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4');
+async function salvar(e){ e.preventDefault();
+ const d={categoria:categoria.value,nome_animal:nome_animal.value,vendedor:vendedor.value,raca:raca.value,sexo:sexo.value,nasc:nasc.value||null,registro:registro.value,foto1_url:foto1.value,foto2_url:foto2.value,video_capa_url:capa.value,video_youtube_id:yt.value,gpta:gpta.value,ipgl:ipgl.value,a2a2:a2a2.value,lactacao:lactacao.value,pai_nome:pai.value,pai_pta:pai_pta.value,pai_lactacao:pai_lact.value,mae_nome:mae.value,mae_pta:mae_pta.value,mae_lactacao:mae_lact.value,avo_pai_pai_nome:avo_pp.value,avo_mae_pai_nome:avo_mp.value,avo_pai_mae_nome:avo_pm.value,avo_mae_mae_nome:avo_mm.value,comentarios:comentarios.value,status_aprovacao:'pendente'};
+ const {error}=await sb.from('lots').insert(d); if(error) alert(error.message); else {alert('Enviado!'); location.href='index.html';} }
+</script></body></html>
