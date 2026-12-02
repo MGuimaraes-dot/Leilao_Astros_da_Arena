@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leilões</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>*{box-sizing:border-box}body{font-family:Arial;background:#f8fafc;margin:0}header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 1px 4px #ddd}.menu{font-size:28px;cursor:pointer}nav{display:none;background:#fff;padding:10px 16px}nav a{display:block;padding:13px 0;font-weight:700;color:#111;text-decoration:none;border-bottom:1px solid #f1f5f9}.feed{padding:14px;max-width:520px;margin:0 auto}.card{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:18px;box-shadow:0 4px 14px rgba(0,0,0,.07)}.card img{width:100%;height:200px;object-fit:cover}.c{padding:16px}.t{font-size:18px;font-weight:900}.cid{color:#64748b;font-size:13px;margin:4px 0 14px}.row{display:flex;gap:10px}.btn{flex:1;padding:12px;border:0;border-radius:12px;font-weight:800;cursor:pointer}.cinza{background:#e2e8f0}.laranja{background:#f97316;color:#fff}.rosa{background:#ec4899;color:#fff}.info{display:flex;justify-content:space-between;margin-top:14px;font-weight:700;color:#334155}.btn-ver{width:100%;padding:15px;border:0;border-radius:13px;background:#16a34a;color:#fff;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}.whats{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:20}</style></head>
+<body><header><span class="menu" onclick="document.getElementById('nav').style.display=document.getElementById('nav').style.display=='block'?'none':'block'">☰</span><b>🐄 LEILÕES</b><span></span></header>
+<nav id="nav"><a href="catalogo.html?categoria=bovinos">🐄 BOVINOS</a><a href="catalogo.html?categoria=semen">🧬 SÊMEN</a><a href="criar-lote.html">➕ Cadastrar Lote</a><a href="criar-leilao.html">🏷️ Criar Leilão</a><a href="cadastro-comprador.html">👤 Quero Dar Lance - Cadastrar</a></nav>
+<div class="feed" id="feed">Carregando...</div><div class="whats">💬</div>
+<script>
+const sb=supabase.createClient('https://ubpsvrxtrkjukyeqdaxh.supabase.co','sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4');
+async function load(){
+  const {data:leiloes}=await sb.from('auctions').select('*').order('data_inicio');
+  const feed=document.getElementById('feed'); feed.innerHTML='';
+  if(!leiloes||!leiloes.length) return feed.innerHTML='<p style="text-align:center">Nenhum leilão ainda.<br><a href="criar-leilao.html">+ Criar primeiro leilão</a></p>';
+  for(let l of leiloes){
+    const {count}=await sb.from('lots').select('*',{count:'exact',head:true}).eq('auction_id',l.id).eq('status_aprovacao','aprovado');
+    const agora=new Date(); const inicio=new Date(l.data_inicio);
+    const emBreve=agora<inicio;
+    const dataFmt=inicio.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})+' - '+inicio.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'h';
+    feed.innerHTML+=`<div class="card"><img src="${l.capa_url}"><div class="c">
+      <div class="t">${emBreve?'EM BREVE - ':''}${l.nome}</div><div class="cid">${l.cidade||''}</div>
+      <div class="row">${emBreve?`<button class="btn cinza">Catálogo</button><button class="btn laranja">EM BREVE</button>`:`<button class="btn cinza" onclick="location.href='catalogo.html?leilao=${l.id}'">Catálogo</button><button class="btn rosa" onclick="location.href='catalogo.html?leilao=${l.id}'">PRÉ-LANCE NO AR</button>`}</div>
+      <div class="info"><span>📅 ${dataFmt}</span><span>${count||0} Lotes</span></div>
+      ${emBreve?'':`<button class="btn-ver" onclick="location.href='catalogo.html?leilao=${l.id}'">Ver Lotes →</button>`}
+    </div></div>`;
+  }
+}
+load();
+// Tempo real - atualiza sem piscar quando mudar leilão
+sb.channel('auctions-live').on('postgres_changes',{event:'*',schema:'public',table:'auctions'},()=>load()).subscribe();
+</script></body></html>
