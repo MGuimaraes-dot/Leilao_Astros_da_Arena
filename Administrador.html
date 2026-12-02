@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel Administrativo - Astros da Arena</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0a1a33;color:#fff;padding-bottom:60px}
-.top{background:#071426;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e3a66;position:sticky;top:0;z-index:100}
-.logo{font-weight:900;font-size:18px}.logo span{color:#f5c518}
+*{box-sizing:border-box;font-family:Arial,sans-serif;margin:0;padding:0}
+body{background:#050b16;color:#f8fafc;padding-bottom:60px}
+.top{background:#071224;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f5c51855;position:sticky;top:0;z-index:100}
+.logo{font-weight:900;font-size:18px;color:#fff}.logo span{color:#f5c518}
 .box{padding:14px}
-.card{background:#0f2447;border-radius:14px;padding:16px;margin-bottom:14px;border:1px solid #1e3a66}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-.stat-box{background:#071426;padding:12px;border-radius:12px;text-align:center;border:1px solid #1e3a66}
-.stat-num{font-size:22px;font-weight:900;color:#f5c518}
+.card{background:#0c1d3a;border-radius:16px;padding:16px;margin-bottom:14px;border:1px solid #ffffff1f}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{background:#071224;padding:12px;border-radius:12px;text-align:center;border:1px solid #ffffff1a}
+.stat-num{font-size:20px;font-weight:900;color:#f5c518}
 .stat-lbl{font-size:11px;color:#cbd5e1;margin-top:4px;font-weight:700}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
-.tab{background:#071426;color:#cbd5e1;border:1px solid #1e3a66;padding:10px 14px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;white-space:nowrap}
-.tab.ativo{background:#f5c518;color:#000;border-color:#f5c518}
-.item{background:#071426;border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid #1e3a66}
+.tab{background:#071224;color:#cbd5e1;border:1px solid #ffffff22;padding:10px 14px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;white-space:nowrap}
+.tab.ativo{background:#f5c518;color:#000}
+.item{background:#071224;border-radius:12px;padding:14px;margin-bottom:10px;border:1px solid #ffffff1a}
 .btn{display:inline-block;text-align:center;padding:11px 14px;border-radius:10px;font-weight:900;text-decoration:none;border:none;cursor:pointer;font-size:13px;margin-top:8px;margin-right:6px}
 .btn-gold{background:#f5c518;color:#000}
 .btn-green{background:#16a34a;color:#fff}
 .btn-red{background:#dc2626;color:#fff}
-.btn-dark{background:#1e3a66;color:#fff}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66;background:#071426;color:#fff;font-size:16px;margin-top:8px}
+.btn-dark{background:#162d56;color:#fff}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #ffffff22;background:#071224;color:#fff;font-size:16px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -36,34 +36,33 @@ input{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66;backgr
 
 <div class="box">
   <div id="tela-login" class="card" style="max-width:420px;margin:30px auto">
-    <h2 style="margin:0 0 6px;color:#f5c518">🔒 Acesso Restrito</h2>
-    <p style="margin:0 0 12px;font-size:13px;color:#cbd5e1">Área exclusiva da organização do leilão.</p>
-    <input type="password" id="senha-admin" placeholder="Digite a senha do administrador">
-    <button class="btn btn-gold" style="width:100%;padding:14px" onclick="entrarAdmin()">ENTRAR NO PAINEL</button>
+    <h2 style="color:#f5c518;margin-bottom:6px">🔒 Acesso Restrito</h2>
+    <p style="font-size:13px;color:#cbd5e1;margin-bottom:10px">Área exclusiva da organização do leilão.</p>
+    <input type="password" id="senha-admin" placeholder="Senha do administrador">
+    <button type="button" class="btn btn-gold" style="width:100%;padding:14px" onclick="entrarAdmin()">ENTRAR NO PAINEL</button>
   </div>
 
   <div id="painel-admin" style="display:none">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <a class="btn btn-gold" href="Criar-leilao.html" style="margin:0">+ CRIAR NOVO LEILÃO</a>
-      <button class="btn btn-dark" style="margin:0" onclick="sairAdmin()">Sair</button>
+      <a class="btn btn-gold" href="Criar-leilao.html" style="margin:0">+ CRIAR LEILÃO</a>
+      <button type="button" class="btn btn-dark" style="margin:0" onclick="sairAdmin()">Sair</button>
     </div>
-
     <div class="stats" id="resumo-stats"></div>
-
     <div class="tabs">
-      <button class="tab ativo" id="t-leiloes" onclick="abrirAba('leiloes')">🏷 Gerenciar Leilões</button>
-      <button class="tab" id="t-pendentes" onclick="abrirAba('pendentes')">⏳ Lotes Pendentes</button>
-      <button class="tab" id="t-aprovados" onclick="abrirAba('aprovados')">🐂 Lotes no Ar</button>
-      <button class="tab" id="t-lances" onclick="abrirAba('lances')">🔨 Lances Recebidos</button>
-      <button class="tab" id="t-usuarios" onclick="abrirAba('usuarios')">👤 Cadastros</button>
+      <button type="button" class="tab ativo" id="t-leiloes" onclick="abrirAba('leiloes')">🏷 Leilões</button>
+      <button type="button" class="tab" id="t-pendentes" onclick="abrirAba('pendentes')">⏳ Pendentes</button>
+      <button type="button" class="tab" id="t-aprovados" onclick="abrirAba('aprovados')">🐂 No Ar</button>
+      <button type="button" class="tab" id="t-lances" onclick="abrirAba('lances')">🔨 Lances</button>
+      <button type="button" class="tab" id="t-usuarios" onclick="abrirAba('usuarios')">👤 Cadastros</button>
     </div>
-
-    <div id="conteudo-aba"><div class="card">Carregando dados do Supabase...</div></div>
+    <div id="conteudo-aba"><div class="card">Carregando dados...</div></div>
   </div>
 </div>
-
-<script src="app.js"></script>
 <script>
+const SUPABASE_URL = "https://supabase.co";
+const SUPABASE_KEY = "sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4";
+const ADMIN_PASS = "admin123";
+
 let cacheLeiloes = [], cacheLotes = [], cacheLances = [], cacheUsuarios = [];
 
 if (sessionStorage.getItem("astros_admin_ok") === "1") {
@@ -71,8 +70,7 @@ if (sessionStorage.getItem("astros_admin_ok") === "1") {
 }
 
 function entrarAdmin() {
-  const val = document.getElementById("senha-admin").value;
-  if (val === ADMIN_PASS) {
+  if (document.getElementById("senha-admin").value === ADMIN_PASS) {
     sessionStorage.setItem("astros_admin_ok", "1");
     mostrarPainel();
   } else {
@@ -91,116 +89,99 @@ async function mostrarPainel() {
   await recarregarTudo("leiloes");
 }
 
+function fmtMoeda(v) {
+  return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+async function sbGet(path) {
+  const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, {
+    headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY }
+  });
+  return res.ok ? res.json() : [];
+}
+
 async function recarregarTudo(abaAlvo) {
-  try {
-    [cacheLeiloes, cacheLotes, cacheLances, cacheUsuarios] = await Promise.all([
-      apiGetLeiloes(),
-      apiGetLotes(),
-      apiGetLances(),
-      apiGetUsuarios()
-    ]);
-    atualizarStats();
-    abrirAba(abaAlvo);
-  } catch (err) {
-    document.getElementById("conteudo-aba").innerHTML = `<div class="card" style="color:#f87171">Erro ao conectar ao Supabase: ${err.message}</div>`;
-  }
+  [cacheLeiloes, cacheLotes, cacheLances, cacheUsuarios] = await Promise.all([
+    sbGet("leiloes?select=*&order=criado_em.desc"),
+    sbGet("lotes?select=*&order=numero.asc"),
+    sbGet("lances?select=*&order=criado_em.desc"),
+    sbGet("usuarios?select=*&order=criado_em.desc")
+  ]);
+
+  const pend = cacheLotes.filter(x => x.status === "PENDENTE").length;
+  const aprov = cacheLotes.filter(x => x.status === "APROVADO").length;
+  const soma = cacheLotes.filter(x => x.status === "APROVADO").reduce((a, x) => a + Number(x.lance_atual || 0), 0);
+
+  document.getElementById("resumo-stats").innerHTML =
+    `<div class="stat-box"><div class="stat-num">${pend}</div><div class="stat-lbl">PENDENTES</div></div>` +
+    `<div class="stat-box"><div class="stat-num">${aprov}</div><div class="stat-lbl">LOTES NO AR</div></div>` +
+    `<div class="stat-box"><div class="stat-num">${cacheLances.length}</div><div class="stat-lbl">LANCES</div></div>` +
+    `<div class="stat-box"><div class="stat-num">${fmtMoeda(soma)}</div><div class="stat-lbl">SOMA ATUAL</div></div>`;
+
+  abrirAba(abaAlvo);
 }
-
-function atualizarStats() {
-  const pendentes = cacheLotes.filter(x => x.status === "PENDENTE").length;
-  const aprovados = cacheLotes.filter(x => x.status === "APROVADO").length;
-  const totalVendas = cacheLotes.filter(x => x.status === "APROVADO").reduce((acc, x) => acc + Number(x.lance_atual || 0), 0);
-
-  document.getElementById("resumo-stats").innerHTML = `
-    <div class="stat-box"><div class="stat-num">${pendentes}</div><div class="stat-lbl">LOTES PENDENTES</div></div>
-    <div class="stat-box"><div class="stat-num">${aprovados}</div><div class="stat-lbl">LOTES APROVADOS</div></div>
-    <div class="stat-box"><div class="stat-num">${cacheLances.length}</div><div class="stat-lbl">LANCES REGISTRADOS</div></div>
-    <div class="stat-box"><div class="stat-num">${formatarMoeda(totalVendas)}</div><div class="stat-lbl">SOMA LANCE ATUAL</div></div>
-  `;
-}
-
 function abrirAba(aba) {
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("ativo"));
-  const tabEl = document.getElementById("t-" + aba);
-  if (tabEl) tabEl.classList.add("ativo");
+  const el = document.getElementById("t-" + aba);
+  if (el) el.classList.add("ativo");
   const box = document.getElementById("conteudo-aba");
 
   if (aba === "leiloes") {
-    box.innerHTML = cacheLeiloes.map(l => `
-      <div class="item">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <strong style="color:#f5c518">${l.nome}</strong>
-          <span style="font-size:11px;padding:3px 8px;border-radius:12px;background:#1e3a66">${l.status}</span>
-        </div>
-        <div style="font-size:12px;color:#cbd5e1;margin-top:6px">
-          📍 ${l.cidade} • Abre: ${formatarDataBR(l.data_abertura)} • Encerra: ${formatarDataBR(l.data_encerramento)} às ${l.horario}
-        </div>
-        <div style="margin-top:8px">
-          ${l.status !== "ABERTO" ? `<button class="btn btn-green" onclick="mudarStatusLeilao('${l.id}','ABERTO')">▶ Abrir Agora</button>` : ""}
-          ${l.status === "ABERTO" ? `<button class="btn btn-red" onclick="mudarStatusLeilao('${l.id}','ENCERRADO')">🔒 Encerrar Leilão</button>` : ""}
-          ${l.status === "ENCERRADO" ? `<button class="btn btn-gold" onclick="mudarStatusLeilao('${l.id}','ARQUIVADO')">✅ Pago / Sumir da Home</button>` : ""}
-          ${l.status === "ARQUIVADO" ? `<button class="btn btn-dark" onclick="mudarStatusLeilao('${l.id}','ENCERRADO')">↩ Voltar p/ Home</button>` : ""}
-        </div>
-      </div>
-    `).join("");
+    box.innerHTML = cacheLeiloes.map(l =>
+      `<div class="item"><strong style="color:#f5c518">${l.nome}</strong> (${l.status})<br><small>${l.cidade} • ${l.horario}</small><br>` +
+      (l.status !== "ABERTO" ? `<button class="btn btn-green" onclick="statusLeilao('${l.id}','ABERTO')">▶ Abrir</button>` : "") +
+      (l.status === "ABERTO" ? `<button class="btn btn-red" onclick="statusLeilao('${l.id}','ENCERRADO')">🔒 Encerrar</button>` : "") +
+      (l.status === "ENCERRADO" ? `<button class="btn btn-gold" onclick="statusLeilao('${l.id}','ARQUIVADO')">✅ Pago / Sumir</button>` : "") +
+      `</div>`
+    ).join("");
   }
 
   if (aba === "pendentes") {
-    const lista = cacheLotes.filter(x => x.status === "PENDENTE");
-    box.innerHTML = lista.length ? lista.map(l => `
-      <div class="item">
-        <img src="${l.foto1}" style="width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:8px">
-        <strong>LOTE ${l.numero} - ${l.nome}</strong> (${l.raca})<br>
-        <small style="color:#cbd5e1">Vendedor: ${l.vendedor} • WhatsApp: ${l.vendedor_whats || "-"}</small><br>
-        <small style="color:#f5c518">Lance Inicial: ${formatarMoeda(l.lance_atual)}</small><br>
-        <button class="btn btn-green" onclick="aprovarLote('${l.id}')">✔ Aprovar e Publicar</button>
-        <button class="btn btn-red" onclick="excluirLote('${l.id}','pendentes')">✖ Recusar</button>
-      </div>
-    `).join("") : `<div class="card">Nenhum lote pendente de aprovação no momento.</div>`;
+    const p = cacheLotes.filter(x => x.status === "PENDENTE");
+    box.innerHTML = p.length ? p.map(l =>
+      `<div class="item"><strong>LOTE ${l.numero} - ${l.nome}</strong><br><small>Vendedor: ${l.vendedor} • Inicial: ${fmtMoeda(l.lance_atual)}</small><br>` +
+      `<button class="btn btn-green" onclick="aprovarLote('${l.id}')">✔ Aprovar</button>` +
+      `<button class="btn btn-red" onclick="apagarLote('${l.id}','pendentes')">✖ Recusar</button></div>`
+    ).join("") : `<div class="card">Nenhum lote pendente.</div>`;
   }
 
   if (aba === "aprovados") {
-    const lista = cacheLotes.filter(x => x.status === "APROVADO");
-    box.innerHTML = lista.length ? lista.map(l => `
-      <div class="item">
-        <strong>LOTE ${l.numero} - ${l.nome}</strong><br>
-        <small style="color:#cbd5e1">Lance Atual: <strong style="color:#22c55e">${formatarMoeda(l.lance_atual)}</strong> (${l.comprador_lider})</small><br>
-        <a class="btn btn-dark" href="Lote.html?id=${l.id}">👁 Ver Página</a>
-        <button class="btn btn-red" onclick="excluirLote('${l.id}','aprovados')">Remover</button>
-      </div>
-    `).join("") : `<div class="card">Nenhum lote aprovado no ar.</div>`;
+    const a = cacheLotes.filter(x => x.status === "APROVADO");
+    box.innerHTML = a.length ? a.map(l =>
+      `<div class="item"><strong>LOTE ${l.numero} - ${l.nome}</strong><br><small>Atual: ${fmtMoeda(l.lance_atual)} (${l.comprador_lider})</small><br>` +
+      `<a class="btn btn-dark" href="Lote.html?id=${l.id}">👁 Ver</a>` +
+      `<button class="btn btn-red" onclick="apagarLote('${l.id}','aprovados')">Remover</button></div>`
+    ).join("") : `<div class="card">Nenhum lote aprovado.</div>`;
   }
 
   if (aba === "lances") {
-    box.innerHTML = cacheLances.length ? cacheLances.map(h => `
-      <div class="item">
-        <strong>${h.lote_nome}</strong><br>
-        Comprador: <strong>${h.comprador_nome}</strong> (${h.comprador_whats})<br>
-        Valor: <strong style="color:#22c55e">${formatarMoeda(h.valor)}</strong> • <small>${h.data_hora}</small>
-      </div>
-    `).join("") : `<div class="card">Nenhum lance registrado ainda.</div>`;
+    box.innerHTML = cacheLances.length ? cacheLances.map(h =>
+      `<div class="item"><strong>${h.lote_nome}</strong><br>${h.comprador_nome} (${h.comprador_whats})<br><strong style="color:#22c55e">${fmtMoeda(h.valor)}</strong> • <small>${h.data_hora}</small></div>`
+    ).join("") : `<div class="card">Nenhum lance ainda.</div>`;
   }
 
   if (aba === "usuarios") {
-    box.innerHTML = cacheUsuarios.length ? cacheUsuarios.map(u => `
-      <div class="item">
-        <strong>${u.nome}</strong> (${u.perfil})<br>
-        Fazenda: ${u.fazenda} • Cidade: ${u.cidade}<br>
-        CPF/CNPJ: ${u.doc} • WhatsApp: ${u.whatsapp}
-      </div>
-    `).join("") : `<div class="card">Nenhum usuário cadastrado ainda.</div>`;
+    box.innerHTML = cacheUsuarios.length ? cacheUsuarios.map(u =>
+      `<div class="item"><strong>${u.nome}</strong> (${u.perfil})<br>${u.fazenda} • ${u.cidade}<br>WhatsApp: ${u.whatsapp}</div>`
+    ).join("") : `<div class="card">Nenhum cadastro ainda.</div>`;
   }
 }
 
-async function mudarStatusLeilao(id, novoStatus) {
-  await apiUpdateLeilao(id, { status: novoStatus });
-  await recarregarTudo("leiloes");
+async function sbPatch(path, body) {
+  await fetch(SUPABASE_URL + "/rest/v1/" + path, {
+    method: "PATCH",
+    headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
 }
 
-async function aprovarLote(id) {
-  await apiUpdateLote(id, { status: "APROVADO" });
-  alert("Lote aprovado e publicado no catálogo!");
-  await recarregarTudo("pendentes");
+async function statusLeilao(id, st) { await sbPatch("leiloes?id=eq." + id, { status: st }); recarregarTudo("leiloes"); }
+async function aprovarLote(id) { await sbPatch("lotes?id=eq." + id, { status: "APROVADO" }); alert("Lote aprovado!"); recarregarTudo("pendentes"); }
+async function apagarLote(id, aba) {
+  if (!confirm("Remover este lote?")) return;
+  await fetch(SUPABASE_URL + "/rest/v1/lotes?id=eq." + id, { method: "DELETE", headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY } });
+  recarregarTudo(aba);
 }
-
-async function excluirLote(id, abaAtual) {
+</script>
+</body>
+</html>
