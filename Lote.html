@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lote</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>body{font-family:Arial;background:#f8fafc;margin:0;padding:14px}.card{background:#fff;border-radius:18px;padding:16px;max-width:560px;margin:0 auto;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.video-wrap{position:relative;border-radius:14px;overflow:hidden;cursor:pointer}.video-wrap img{width:100%;height:280px;object-fit:cover;display:block}.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.play span{background:#FF0000;color:#fff;width:68px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.fotos{display:flex;gap:10px;margin-top:10px}.fotos img{flex:1;width:50%;height:140px;object-fit:cover;border-radius:12px}
+.lance-box{background:#f0fdf4;border:1px solid #bbf7d0;padding:14px;border-radius:14px;margin-top:14px}.lance-atual{font-size:22px;font-weight:900;color:#16a34a}
+select{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;margin:10px 0;font-size:16px;font-weight:700}
+.btn-lance{width:100%;padding:16px;border:0;border-radius:13px;background:#dc2626;color:#fff;font-weight:900;font-size:17px;cursor:pointer}
+.btn-sec{width:100%;padding:13px;border-radius:12px;font-weight:800;margin-top:10px;cursor:pointer}.amarelo{background:#facc15;border:0}.verde2{background:#16a34a;color:#fff;border:0}.branco{background:#fff;border:1px solid #ddd}
+.genea{background:#fffbeb;padding:14px;border-radius:12px;margin-top:14px;line-height:1.6}.arvore{display:flex;gap:10px;margin-top:10px}.col{flex:1;background:#f8fafc;padding:10px;border-radius:10px;font-size:13px}
+@media print{body *{visibility:hidden}#genea,#genea *{visibility:visible}#genea{position:absolute;left:0;top:0;width:100%}#genea button{display:none}}
+</style></head>
+<body><div class="card" id="c">Carregando...</div>
+<script>
+const sb=supabase.createClient('https://ubpsvrxtrkjukyeqdaxh.supabase.co','sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4');
+const id=new URLSearchParams(location.search).get('id');
+let loteAtual=null;
+async function load(){
+  const {data:l}=await sb.from('lots').select('*, auctions(*)').eq('id',id).single();
+  loteAtual=l;
+  let opts=''; let inc=Number(l.auctions?.incremento_lance||20);
+  for(let i=1;i<=10;i++){ let v=Number(l.lance_atual)+inc*i; opts+=`<option value="${v}">R$ ${v.toLocaleString('pt-BR')},00</option>`; }
+  const logado=localStorage.getItem('comprador_nome')||'';
+  document.getElementById('c').innerHTML=`
+  <a href="javascript:history.back()">← Voltar</a>
+  <h2>LOTE ${l.id} - ${l.nome_animal}</h2>
+  <p>${l.vendedor} • ${l.raca} • ${l.sexo} • ${l.registro||''}</p>
+  <div class="video-wrap" onclick="this.innerHTML='<iframe width=100% height=280 src=https://www.youtube.com/embed/${l.video_youtube_id}?autoplay=1 frameborder=0 allowfullscreen></iframe>'">
+    <img src="${l.video_capa_url}"><div class="play"><span>▶</span></div>
+  </div>
+  <div class="fotos"><img src="${l.foto1_url}"><img src="${l.foto2_url}"></div>
+  <div class="lance-box"><div>LANCE ATUAL</div><div class="lance-atual" id="valor-atual">R$ ${Number(l.lance_atual).toLocaleString('pt-BR')},00 ${l.ultimo_lance_por?'POR '+l.ultimo_lance_por:''}</div><small>${l.forma_pagamento}</small>
+  <label style="display:block;margin-top:12px;font-weight:800">PRÓXIMO LANCE:</label><select id="novo">${opts}</select>
+  ${logado?`<p>Logado como <b>${logado}</b> <a href="#" onclick="localStorage.clear();location.reload()">Sair</a></p><button class="btn-lance" onclick="darLance()">DAR LANCE</button>`:`<button class="btn-lance" onclick="location.href='cadastro-comprador.html'">CADASTRE-SE PARA DAR LANCE</button><p style="font-size:13px">Só quem tem cadastro aprovado pode dar lance. É rápido e evita calote.</p>`}
+  <small>Encerra em: ${l.auctions?new Date(l.auctions.data_fim).toLocaleString('pt-BR'):''}</small></div>
+  <button class="btn-sec amarelo" onclick="document.getElementById('genea').scrollIntoView()">GENEALOGIA ↓</button>
+  <button class="btn-sec verde2" onclick="window.print()">CATÁLOGO COMPLETO / IMPRIMIR</button>
+  <button class="btn-sec branco">FAÇA UMA PERGUNTA</button>
+  <div class="genea" id="genea">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b>🧬 GENEALOGIA</b><button onclick="window.print()" style="padding:8px 14px;border:0;border-radius:10px;background:#0f172a;color:#fff;font-weight:800;cursor:pointer">🖨️ Imprimir</button></div>
+    <br><b>${l.nome_animal}</b> • ${l.raca} • ${l.registro||''}<br>
+    <b>GPTA:</b> ${l.gpta||'-'} | <b>IPGL:</b> ${l.ipgl||'-'} | <b>A2A2:</b> ${l.a2a2||'-'} | <b>LACTAÇÃO:</b> ${l.lactacao||'-'}
+    <div class="arvore">
+      <div class="col"><b>PAI</b><br>${l.pai_nome||'-'}<br>PTA: ${l.pai_pta||'-'}<br>Lact: ${l.pai_lactacao||'-'}<hr><small><b>Avô Paterno:</b> ${l.avo_pai_pai_nome||'-'}<br><b>Avó Paterna:</b> ${l.avo_mae_pai_nome||'-'}</small></div>
+      <div class="col"><b>MÃE</b><br>${l.mae_nome||'-'}<br>PTA: ${l.mae_pta||'-'}<br>Lact: ${l.mae_lactacao||'-'}<hr><small><b>Avô Materno:</b> ${l.avo_pai_mae_nome||'-'}<br><b>Avó Materna:</b> ${l.avo_mae_mae_nome||'-'}</small></div>
+    </div>
+    <p><b>COMENTÁRIOS:</b><br>${l.comentarios||''}</p>
+  </div>`;
+}
+async function darLance(){
+  const v=Number(document.getElementById('novo').value);
+  const nome=localStorage.getItem('comprador_nome');
+  if(!nome) return alert('Faça cadastro primeiro.');
+  const {data,error}=await sb.rpc('dar_lance_seguro',{p_lot_id:Number(id),p_valor:v,p_nome:nome});
+  if(error) return alert(error.message);
+  if(data!=='OK') return alert(data);
+  alert('Lance confirmado! Você é o maior lance.');
+  // NÃO recarrega piscando - o tempo real atualiza sozinho
+}
+load();
+// Tempo real - se outra pessoa der lance, muda na tela sem piscar
+sb.channel('lote-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'lots',filter:'id=eq.'+id},(payload)=>{
+  const l=payload.new;
+  const el=document.getElementById('valor-atual');
+  if(el) el.innerText='R$ '+Number(l.lance_atual).toLocaleString('pt-BR')+',00 '+(l.ultimo_lance_por?'POR '+l.ultimo_lance_por:'');
+  load();
+}).subscribe();
+</script></body></html>
