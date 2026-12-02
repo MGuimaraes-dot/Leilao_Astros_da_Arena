@@ -28,7 +28,29 @@ function extrairIdYoutube(url) {
   return match ? match[1] : (url.length === 11 ? url : "");
 }
 
-// Dados iniciais profissionais (2 Leilões Abertos + 2 Em Breve para 5 e 10 dias)
+// Verifica automaticamente se o prazo do leilão já zerou
+function verificarStatusAutomatico(leilao) {
+  if (leilao.status === "ARQUIVADO" || leilao.status === "ENCERRADO") {
+    return leilao.status;
+  }
+  const agora = new Date();
+  if (leilao.dataEncerramento) {
+    const horaFim = leilao.horario || "23:59";
+    const fim = new Date(`${leilao.dataEncerramento}T${horaFim}:00`);
+    if (agora >= fim) {
+      return "ENCERRADO";
+    }
+  }
+  if (leilao.status === "EM_BREVE" && leilao.dataAbertura) {
+    const horaIni = leilao.horario || "00:00";
+    const inicio = new Date(`${leilao.dataAbertura}T${horaIni}:00`);
+    if (agora >= inicio) {
+      return "ABERTO";
+    }
+  }
+  return leilao.status;
+}
+
 const SEED_DATA = {
   leiloes: [
     {
@@ -41,8 +63,7 @@ const SEED_DATA = {
       horario: "20:00",
       incremento: 100,
       parcelas: 30,
-      capa: "https://unsplash.com",
-      catalogoUrl: "#catalogo-pdf"
+      capa: "https://unsplash.com"
     },
     {
       id: "leilao-2",
@@ -54,8 +75,7 @@ const SEED_DATA = {
       horario: "20:30",
       incremento: 150,
       parcelas: 30,
-      capa: "https://unsplash.com",
-      catalogoUrl: "#catalogo-pdf"
+      capa: "https://unsplash.com"
     },
     {
       id: "leilao-3",
@@ -67,8 +87,7 @@ const SEED_DATA = {
       horario: "20:00",
       incremento: 100,
       parcelas: 30,
-      capa: "https://unsplash.com",
-      catalogoUrl: "#catalogo-pdf"
+      capa: "https://unsplash.com"
     },
     {
       id: "leilao-4",
@@ -80,8 +99,7 @@ const SEED_DATA = {
       horario: "19:30",
       incremento: 200,
       parcelas: 30,
-      capa: "https://unsplash.com",
-      catalogoUrl: "#catalogo-pdf"
+      capa: "https://unsplash.com"
     }
   ],
   lotes: [
@@ -195,11 +213,18 @@ const SEED_DATA = {
 
 function getDB() {
   const raw = localStorage.getItem("astros_arena_db_v1");
-  if (!raw) {
-    localStorage.setItem("astros_arena_db_v1", JSON.stringify(SEED_DATA));
-    return JSON.parse(JSON.stringify(SEED_DATA));
-  }
-  return JSON.parse(raw);
+  let db = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(SEED_DATA));
+  let mudou = !raw;
+  db.leiloes = db.leiloes.map(l => {
+    const novoStatus = verificarStatusAutomatico(l);
+    if (novoStatus !== l.status) {
+      l.status = novoStatus;
+      mudou = true;
+    }
+    return l;
+  });
+  if (mudou) saveDB(db);
+  return db;
 }
 
 function saveDB(db) {
@@ -234,8 +259,7 @@ function saveLances(lista) {
   localStorage.setItem("astros_lances", JSON.stringify(lista));
 }
 
-// Menu nos 3 pontinhos (⋮) padronizado sem link administrativo
-function renderHeaderPublico(tituloPagina) {
+function renderHeaderPublico() {
   const user = getUsuarioLogado();
   return `
     <div class="top">
@@ -267,5 +291,3 @@ function toggleMenu() {
 function sairConta(e) {
   e.preventDefault();
   setUsuarioLogado(null);
-  window.location.href = "Index.html";
-}
