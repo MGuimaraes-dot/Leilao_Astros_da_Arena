@@ -1,23 +1,249 @@
-<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cadastrar Lote</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>body{font-family:Arial;background:#f8fafc;padding:16px}form{background:#fff;padding:18px;border-radius:16px;max-width:560px;margin:0 auto}input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:11px;margin:6px 0;box-sizing:border-box}label{font-weight:700;font-size:13px}button{width:100%;padding:16px;background:#16a34a;color:#fff;border:0;border-radius:13px;font-weight:900;font-size:16px;margin-top:12px}h3{margin-top:22px;border-top:1px solid #eee;padding-top:14px}</style></head>
-<body><form onsubmit="salvar(event)"><h2>➕ Cadastrar Lote</h2><p>Você cria, o admin aprova.</p>
-<label>Categoria*</label><select id="categoria" required><option value="bovinos">BOVINOS</option><option value="semen">SÊMEN</option></select>
-<label>Nome do animal*</label><input id="nome_animal" required>
-<label>Vendedor / Fazenda*</label><input id="vendedor" required>
-<label>Raça*</label><input id="raca" required value="GIR"><label>Sexo</label><select id="sexo"><option>FÊMEA</option><option>MACHO</option></select>
-<label>Nascimento</label><input id="nasc" type="date"><label>Registro</label><input id="registro">
-<label>Foto 1 - Ângulo 1*</label><input id="foto1" required><label>Foto 2 - Ângulo 2*</label><input id="foto2" required>
-<label>Imagem de capa do vídeo*</label><input id="capa" required><label>ID do vídeo YouTube*</label><input id="yt" required>
-<h3>🧬 Genealogia</h3>
-<label>PAI - Nome*</label><input id="pai" required><label>PAI - PTA</label><input id="pai_pta"><label>PAI - Lactação</label><input id="pai_lact">
-<label>MÃE - Nome*</label><input id="mae" required><label>MÃE - PTA</label><input id="mae_pta"><label>MÃE - Lactação</label><input id="mae_lact">
-<label>AVÔ PATERNO</label><input id="avo_pp"><label>AVÓ PATERNA</label><input id="avo_mp"><label>AVÔ MATERNO</label><input id="avo_pm"><label>AVÓ MATERNA</label><input id="avo_mm">
-<label>GPTA</label><input id="gpta"><label>IPGL</label><input id="ipgl"><label>A2A2</label><input id="a2a2"><label>Lactação</label><input id="lactacao">
-<label>Comentários</label><textarea id="comentarios" rows="4"></textarea>
-<button>ENVIAR PARA APROVAÇÃO</button></form>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quero Vender - Cadastrar Lote - Astros da Arena</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0a1a33;color:#fff;padding-bottom:80px}
+.top{background:#071426;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid #1e3a66}
+.logo{font-weight:900;font-size:20px;letter-spacing:.5px}.logo span{color:#f5c518}
+.menu-btn{font-size:28px;line-height:1;background:#0f2447;border:1px solid #1e3a66;border-radius:10px;color:#f5c518;cursor:pointer;padding:4px 12px;font-weight:900}
+.menu{display:none;background:#0f2447;padding:8px 12px;border-radius:14px;position:fixed;top:62px;right:14px;width:270px;z-index:200;border:1px solid #f5c518;box-shadow:0 12px 30px rgba(0,0,0,.65)}
+.menu a{display:block;color:#fff;text-decoration:none;padding:13px 10px;border-bottom:1px solid #1e3a66;font-weight:700;font-size:14px}
+.menu a:last-child{border-bottom:none}
+.box{padding:14px}
+.card{background:#0f2447;border-radius:16px;padding:18px;border:1px solid #1e3a66;margin-bottom:14px}
+h2{margin:0 0 6px;font-size:20px;color:#f5c518}
+h3{margin:18px 0 8px;font-size:16px;color:#f5c518;border-top:1px solid #1e3a66;padding-top:14px}
+label{font-size:12px;color:#cbd5e1;display:block;margin-top:12px;font-weight:700}
+input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #1e3a66;background:#071426;color:#fff;margin-top:5px;font-size:15px}
+.foto-box{background:#071426;border:1px dashed #f5c518;border-radius:12px;padding:12px;margin-top:6px;text-align:center}
+.foto-box input[type="file"]{border:none;padding:6px 0;font-size:13px}
+.preview-img{width:100%;max-height:180px;object-fit:cover;border-radius:10px;margin-top:8px;display:none}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;text-align:center;padding:15px;border-radius:12px;font-weight:900;text-decoration:none;margin-top:16px;border:none;cursor:pointer;font-size:15px}
+.btn-gold{background:#f5c518;color:#000}
+.btn-dark{background:#1e3a66;color:#fff}
+.whats-float{position:fixed;bottom:18px;right:18px;background:#25d366;color:#fff;width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:90}
+</style>
+</head>
+<body>
+
+<div id="header-container"></div>
+
+<div class="box">
+  <div id="aviso-login" class="card" style="display:none;text-align:center">
+    <h2>🐂 Quero Vender Meu Animal</h2>
+    <p style="color:#cbd5e1;font-size:14px">Para anunciar um lote nos Leilões Astros da Arena, faça primeiro seu cadastro rápido de vendedor.</p>
+    <a class="btn btn-gold" href="Cadastro-comprador.html?redirect=Criar-lote.html">CADASTRAR / ENTRAR AGORA →</a>
+  </div>
+
+  <div id="area-form" class="card" style="display:none">
+    <h2>🐂 Cadastrar Animal / Lote</h2>
+    <p style="color:#cbd5e1;font-size:13px;margin:0 0 10px">Preencha os dados completos. Após o envio, nossa equipe valida e publica no leilão.</p>
+
+    <form onsubmit="enviarLote(event)">
+      <label>Leilão de Destino *</label>
+      <select id="lote-leilao" required></select>
+
+      <div class="grid-2">
+        <div>
+          <label>Categoria *</label>
+          <select id="lote-cat">
+            <option value="BOVINOS">🐂 BOVINOS</option>
+            <option value="SEMEN">🧬 SÊMEN</option>
+          </select>
+        </div>
+        <div>
+          <label>Sexo *</label>
+          <select id="lote-sexo">
+            <option value="MACHO">MACHO</option>
+            <option value="FÊMEA">FÊMEA</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Nome Completo do Animal *</label>
+      <input id="lote-nome" required placeholder="Ex: TROVÃO FIV ASTROS">
+
+      <div class="grid-2">
+        <div>
+          <label>Raça / Linhagem *</label>
+          <input id="lote-raca" required placeholder="Ex: Nelore / Gir / Rodeio">
+        </div>
+        <div>
+          <label>Registro (RGD / PO)</label>
+          <input id="lote-reg" placeholder="Ex: AST 0412">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Data de Nascimento</label>
+          <input id="lote-nasc" placeholder="DD/MM/AAAA">
+        </div>
+        <div>
+          <label>Lance Inicial (R$) *</label>
+          <input id="lote-valor" type="number" required placeholder="Ex: 1000">
+        </div>
+      </div>
+
+      <h3>📸 Fotos e Vídeo do Animal</h3>
+
+      <label>Foto Principal (Tirar foto na hora ou escolher da galeria) *</label>
+      <div class="foto-box">
+        <input type="file" accept="image/*" required onchange="processarImagem(this, 'prev1', 'data1')">
+        <img id="prev1" class="preview-img" alt="Prévia Foto 1">
+        <input type="hidden" id="data1">
+      </div>
+
+      <label>Foto 2 - Outro Ângulo (Câmera ou Galeria)</label>
+      <div class="foto-box">
+        <input type="file" accept="image/*" onchange="processarImagem(this, 'prev2', 'data2')">
+        <img id="prev2" class="preview-img" alt="Prévia Foto 2">
+        <input type="hidden" id="data2">
+      </div>
+
+      <label>Link do Vídeo no YouTube (Opcional)</label>
+      <input id="lote-yt" type="url" placeholder="Cole o link aqui: https://youtu.be... ou ://youtube.com...">
+
+      <h3>🧬 Genealogia e Ficha Técnica</h3>
+
+      <label>PAI - Nome *</label>
+      <input id="g-pai" required placeholder="Nome do Pai">
+
+      <div class="grid-2">
+        <div>
+          <label>PAI - PTA</label>
+          <input id="g-pai-pta" placeholder="Ex: +640 kg">
+        </div>
+        <div>
+          <label>PAI - Lactação / Destaque</label>
+          <input id="g-pai-lact" placeholder="Ex: 14.500 kg">
+        </div>
+      </div>
+
+      <label>MÃE - Nome *</label>
+      <input id="g-mae" required placeholder="Nome da Mãe">
+
+      <div class="grid-2">
+        <div>
+          <label>MÃE - PTA</label>
+          <input id="g-mae-pta" placeholder="Ex: +510 kg">
+        </div>
+        <div>
+          <label>MÃE - Lactação / Destaque</label>
+          <input id="g-mae-lact" placeholder="Ex: 12.200 kg">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Avô Paterno</label>
+          <input id="g-avop" placeholder="Nome">
+        </div>
+        <div>
+          <label>Avó Paterna</label>
+          <input id="g-avap" placeholder="Nome">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>Avô Materno</label>
+          <input id="g-avom" placeholder="Nome">
+        </div>
+        <div>
+          <label>Avó Materna</label>
+          <input id="g-avam" placeholder="Nome">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label>GPTA / IPGL</label>
+          <input id="g-gpta" placeholder="Ex: +598 / IPGL 165">
+        </div>
+        <div>
+          <label>Beta-Caseína (A2A2)</label>
+          <input id="g-a2" placeholder="Ex: A2A2">
+        </div>
+      </div>
+
+      <label>Comentários Técnicos / Reprodutivos</label>
+      <textarea id="g-com" rows="3" placeholder="Ex: Prenhez confirmada, exame andrológico positivo, histórico de pista..."></textarea>
+
+      <button type="submit" class="btn btn-gold">ENVIAR LOTE PARA APROVAÇÃO →</button>
+      <a class="btn btn-dark" href="Index.html">CANCELAR E VOLTAR</a>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
 <script>
-const sb=supabase.createClient('https://ubpsvrxtrkjukyeqdaxh.supabase.co','sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4');
-async function salvar(e){ e.preventDefault();
- const d={categoria:categoria.value,nome_animal:nome_animal.value,vendedor:vendedor.value,raca:raca.value,sexo:sexo.value,nasc:nasc.value||null,registro:registro.value,foto1_url:foto1.value,foto2_url:foto2.value,video_capa_url:capa.value,video_youtube_id:yt.value,gpta:gpta.value,ipgl:ipgl.value,a2a2:a2a2.value,lactacao:lactacao.value,pai_nome:pai.value,pai_pta:pai_pta.value,pai_lactacao:pai_lact.value,mae_nome:mae.value,mae_pta:mae_pta.value,mae_lactacao:mae_lact.value,avo_pai_pai_nome:avo_pp.value,avo_mae_pai_nome:avo_mp.value,avo_pai_mae_nome:avo_pm.value,avo_mae_mae_nome:avo_mm.value,comentarios:comentarios.value,status_aprovacao:'pendente'};
- const {error}=await sb.from('lots').insert(d); if(error) alert(error.message); else {alert('Enviado!'); location.href='index.html';} }
-</script></body></html>
+document.getElementById("header-container").innerHTML = renderHeaderPublico();
+
+const user = getUsuarioLogado();
+const db = getDB();
+
+if (!user) {
+  document.getElementById("aviso-login").style.display = "block";
+} else {
+  document.getElementById("area-form").style.display = "block";
+  const leiloesDisponiveis = db.leiloes.filter(l => l.status !== "ENCERRADO" && l.status !== "ARQUIVADO");
+  document.getElementById("lote-leilao").innerHTML = leiloesDisponiveis.map(l =>
+    `<option value="${l.id}">${l.nome} (${l.cidade})</option>`
+  ).join("");
+}
+
+// Redimensiona a foto tirada na câmera ou galeria para carregar rápido
+function processarImagem(input, prevId, hiddenId) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const maxW = 800;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+      document.getElementById(hiddenId).value = dataUrl;
+      const prev = document.getElementById(prevId);
+      prev.src = dataUrl;
+      prev.style.display = "block";
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function enviarLote(e) {
+  e.preventDefault();
+  const foto1 = document.getElementById("data1").value;
+  if (!foto1) {
+    alert("Por favor, selecione ou tire a Foto Principal do animal.");
+    return;
+  }
+
+  const leilaoId = document.getElementById("lote-leilao").value;
+  const existentes = db.lotes.filter(x => x.leilaoId === leilaoId).length;
+  const numStr = String(existentes + 1).padStart(2, "0");
+
+  const novoLote = {
+    id: "lote-" + Date.now(),
+    leilaoId: leilaoId,
+    numero: numStr,
+    categoria: document.getElementById("lote-cat").value,
+    registro: document.getElementById("lote-reg").value.trim(),
+    nome: document.getElementById("lote-nome").value.trim().toUpperCase(),
+    raca: document.getElementById("lote-raca").value.trim(),
+    sexo: document.getElementById("lote-sexo").value,
+    nascimento: document.getElementById("lote-nasc").value.trim(),
+    vendedor: `${user.fazenda} (${user.nome})`,
