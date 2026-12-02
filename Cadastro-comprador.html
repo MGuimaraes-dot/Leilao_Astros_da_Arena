@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quero Dar Lance</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>body{font-family:Arial;background:#f8fafc;padding:16px}form{background:#fff;padding:18px;border-radius:16px;max-width:560px;margin:0 auto}input{width:100%;padding:13px;border:1px solid #ddd;border-radius:11px;margin:6px 0;box-sizing:border-box}button{width:100%;padding:16px;background:#16a34a;color:#fff;border:0;border-radius:13px;font-weight:900;margin-top:12px}</style></head>
+<body><form onsubmit="salvar(event)"><h2>👤 Cadastro para Dar Lance</h2><p>Preencha. O admin aprova e você já pode dar lance. Ao dar lance você assume compromisso de pagamento.</p>
+<label>Nome completo*</label><input id="nome" required>
+<label>CPF ou CNPJ*</label><input id="cpf" required placeholder="000.000.000-00">
+<label>WhatsApp*</label><input id="zap" required placeholder="(00) 90000-0000">
+<label>Cidade*</label><input id="cidade" required>
+<button>ENVIAR PARA APROVAÇÃO</button></form>
+<script>
+const sb=supabase.createClient('https://ubpsvrxtrkjukyeqdaxh.supabase.co','sb_publishable_F0edlgFXAhHp_eG3qhcUKg_mzYQUyx4');
+async function salvar(e){ e.preventDefault();
+ const {error}=await sb.from('compradores').insert({nome:nome.value,cpf_cnpj:cpf.value,whatsapp:zap.value,cidade:cidade.value});
+ if(error) return alert(error.message);
+ localStorage.setItem('comprador_nome',nome.value);
+ alert('Enviado! Aguarde aprovação do admin. Assim que aprovar, você já pode dar lance.');
+ location.href='index.html'; }
+</script></body></html>
