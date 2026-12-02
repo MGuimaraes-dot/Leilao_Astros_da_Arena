@@ -44,121 +44,114 @@ select{width:100%;padding:14px;border-radius:10px;border:1px solid #f5c518;backg
 <body>
 
 <div id="header-container"></div>
-<div id="conteudo-lote"></div>
+<div id="conteudo-lote"><div class="box"><div class="card">Carregando detalhes do lote...</div></div></div>
 
 <script src="app.js"></script>
 <script>
 document.getElementById("header-container").innerHTML = renderHeaderPublico();
 
 const params = new URLSearchParams(window.location.search);
-const db = getDB();
-const aprovados = db.lotes.filter(x => x.status === "APROVADO");
-const loteId = params.get("id") || (aprovados[0] && aprovados[0].id);
-const idxAtual = aprovados.findIndex(x => x.id === loteId);
-const lote = aprovados[idxAtual] || aprovados[0];
+let loteAtual = null;
 
-if (!lote) {
-  document.getElementById("conteudo-lote").innerHTML = `<div class="box"><div class="card">Lote não encontrado. <a href="Catalogo.html" style="color:#f5c518">Voltar</a></div></div>`;
-} else {
-  // Incrementa visitas
-  lote.visitas = (lote.visitas || 0) + 1;
-  saveDB(db);
+async function carregarLote() {
+  try {
+    const [leiloes, lotes] = await Promise.all([apiGetLeiloes(), apiGetLotes()]);
+    const aprovados = lotes.filter(x => x.status === "APROVADO");
+    const loteId = params.get("id") || (aprovados[0] && aprovados[0].id);
+    loteAtual = aprovados.find(x => x.id === loteId) || aprovados[0];
 
-  const leilao = db.leiloes.find(le => le.id === lote.leilaoId) || { nome: "Leilão Astros da Arena", incremento: 100, parcelas: 30, status: "ABERTO" };
-  const lotesMesmoLeilao = aprovados.filter(x => x.leilaoId === lote.leilaoId);
-  const posNoLeilao = lotesMesmoLeilao.findIndex(x => x.id === lote.id);
-  const proximoLote = lotesMesmoLeilao[(posNoLeilao + 1) % lotesMesmoLeilao.length];
-  const ytId = extrairIdYoutube(lote.youtubeUrl);
-  const inc = Number(leilao.incremento) || 100;
-  const parcelas = Number(leilao.parcelas) || 30;
-  const g = lote.genealogia || {};
+    if (!loteAtual) {
+      document.getElementById("conteudo-lote").innerHTML = `<div class="box"><div class="card">Lote não encontrado. <a href="Catalogo.html" style="color:#f5c518">Voltar</a></div></div>`;
+      return;
+    }
 
-  let opcoesLance = "";
-  for (let i = 1; i <= 8; i++) {
-    const val = Number(lote.lanceAtual) + inc * i;
-    opcoesLance += `<option value="${val}">${formatarMoeda(val)} (${parcelas}x de ${formatarMoeda(val)})</option>`;
-  }
+    const novasVisitas = (Number(loteAtual.visitas) || 0) + 1;
+    loteAtual.visitas = novasVisitas;
+    apiUpdateLote(loteAtual.id, { visitas: novasVisitas }).catch(() => {});
 
-  const lancesLote = getLances().filter(x => x.loteId === lote.id).reverse();
-  const msgWhats = encodeURIComponent(`Olá! Tenho interesse e gostaria de tirar uma dúvida sobre o LOTE ${lote.numero} (${lote.nome}) do ${leilao.nome}.`);
+    const lancesLote = await apiGetLances(loteAtual.id);
+    const leilao = leiloes.find(le => le.id === loteAtual.leilao_id) || { nome: "Leilão Astros da Arena", incremento: 100, parcelas: 30, status: "ABERTO" };
+    const lotesMesmoLeilao = aprovados.filter(x => x.leilao_id === loteAtual.leilao_id);
+    const posNoLeilao = lotesMesmoLeilao.findIndex(x => x.id === loteAtual.id);
+    const proximoLote = lotesMesmoLeilao[(posNoLeilao + 1) % lotesMesmoLeilao.length];
+    const ytId = extrairIdYoutube(loteAtual.youtube_url);
+    const inc = Number(leilao.incremento) || 100;
+    const parcelas = Number(leilao.parcelas) || 30;
+    const g = loteAtual.genealogia || {};
 
-  document.getElementById("conteudo-lote").innerHTML = `
-    <div class="nav-lotes">
-      <a href="Catalogo.html?leilao=${lote.leilaoId}">← Todos os Lotes</a>
-      <span style="font-size:12px;color:#cbd5e1">👁️ ${lote.visitas} visitas</span>
-      ${proximoLote && proximoLote.id !== lote.id ? `<a href="Lote.html?id=${proximoLote.id}">Próximo ▶</a>` : `<span></span>`}
-    </div>
+    let opcoesLance = "";
+    for (let i = 1; i <= 8; i++) {
+      const val = Number(loteAtual.lance_atual) + inc * i;
+      opcoesLance += `<option value="${val}">${formatarMoeda(val)} (${parcelas}x de ${formatarMoeda(val)})</option>`;
+    }
 
-    <div class="media-box" id="media-viewer">
-      <img src="${lote.foto1}" alt="${lote.nome}">
-    </div>
+    const msgWhats = encodeURIComponent(`Olá! Tenho interesse e gostaria de tirar uma dúvida sobre o LOTE ${loteAtual.numero} (${loteAtual.nome}) do ${leilao.nome}.`);
 
-    <div class="media-tabs">
-      <button class="m-tab ativo" onclick="verMidia('foto1', this)">📷 Foto 1</button>
-      ${lote.foto2 ? `<button class="m-tab" onclick="verMidia('foto2', this)">📷 Foto 2</button>` : ""}
-      ${ytId ? `<button class="m-tab" id="btn-tab-yt" onclick="verMidia('video', this)">▶ Vídeo YouTube</button>` : ""}
-    </div>
+    document.getElementById("conteudo-lote").innerHTML = `
+      <div class="nav-lotes">
+        <a href="Catalogo.html?leilao=${loteAtual.leilao_id}">← Todos os Lotes</a>
+        <span style="font-size:12px;color:#cbd5e1">👁️ ${novasVisitas} visitas</span>
+        ${proximoLote && proximoLote.id !== loteAtual.id ? `<a href="Lote.html?id=${proximoLote.id}">Próximo ▶</a>` : `<span></span>`}
+      </div>
 
-    <div class="box">
-      <div class="card">
-        <div style="font-size:12px;color:#cbd5e1;margin-bottom:4px">${leilao.nome}</div>
-        <h1 class="titulo-lote">LOTE ${lote.numero} - ${lote.registro || ""} - ${lote.nome}</h1>
-        <div class="meta">
-          <strong>Raça:</strong> ${lote.raca} • <strong>Sexo:</strong> ${lote.sexo}<br>
-          <strong>Nascimento:</strong> ${lote.nascimento || "Não informado"} • <strong>Categoria:</strong> ${lote.categoria}<br>
-          <strong>Vendedor:</strong> ${lote.vendedor}
-        </div>
+      <div class="media-box" id="media-viewer">
+        <img src="${loteAtual.foto1}" alt="${loteAtual.nome}">
+      </div>
 
-        <div class="lance-atual-box">
-          <div style="font-size:11px;color:#cbd5e1;text-transform:uppercase;font-weight:900">
-            ${leilao.status === "ENCERRADO" ? "Arrematado por" : "Lance Atual"}
+      <div class="media-tabs">
+        <button class="m-tab ativo" onclick="verMidia('foto1', this)">📷 Foto 1</button>
+        ${loteAtual.foto2 ? `<button class="m-tab" onclick="verMidia('foto2', this)">📷 Foto 2</button>` : ""}
+        ${ytId ? `<button class="m-tab" id="btn-tab-yt" onclick="verMidia('video', this)">▶ Vídeo YouTube</button>` : ""}
+      </div>
+
+      <div class="box">
+        <div class="card">
+          <div style="font-size:12px;color:#cbd5e1;margin-bottom:4px">${leilao.nome}</div>
+          <h1 class="titulo-lote">LOTE ${loteAtual.numero} - ${loteAtual.registro || ""} - ${loteAtual.nome}</h1>
+          <div class="meta">
+            <strong>Raça:</strong> ${loteAtual.raca} • <strong>Sexo:</strong> ${loteAtual.sexo}<br>
+            <strong>Nascimento:</strong> ${loteAtual.nascimento || "Não informado"} • <strong>Categoria:</strong> ${loteAtual.categoria}<br>
+            <strong>Vendedor:</strong> ${loteAtual.vendedor}
           </div>
-          <div class="valor-grande">${formatarMoeda(lote.lanceAtual)}</div>
-          <div style="font-size:13px;font-weight:700">POR - ${lote.compradorLider || "Aguardando 1º lance"}</div>
-          <div style="font-size:12px;color:#94a3b8;margin-top:4px">
-            Condição: ${parcelas} parcelas de ${formatarMoeda(lote.lanceAtual)} (Total: ${formatarMoeda(lote.lanceAtual * parcelas)})
-          </div>
-        </div>
 
-        ${leilao.status === "ENCERRADO" ? `
-          <div style="background:#7f1d1d;color:#fecaca;padding:14px;border-radius:10px;text-align:center;font-weight:900">
-            🔒 LEILÃO ENCERRADO — Lances finalizados para este lote.
+          <div class="lance-atual-box">
+            <div style="font-size:11px;color:#cbd5e1;text-transform:uppercase;font-weight:900">
+              ${leilao.status === "ENCERRADO" ? "Arrematado por" : "Lance Atual"}
+            </div>
+            <div class="valor-grande">${formatarMoeda(loteAtual.lance_atual)}</div>
+            <div style="font-size:13px;font-weight:700">POR - ${loteAtual.comprador_lider || "Aguardando 1º lance"}</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:4px">
+              Condição: ${parcelas} parcelas de ${formatarMoeda(loteAtual.lance_atual)} (Total: ${formatarMoeda(Number(loteAtual.lance_atual) * parcelas)})
+            </div>
           </div>
-        ` : leilao.status === "EM_BREVE" ? `
-          <div style="background:#1e3a66;color:#f5c518;padding:14px;border-radius:10px;text-align:center;font-weight:900">
-            ⏳ PRÉ-LANCE ABRE EM ${formatarDataBR(leilao.dataAbertura)} às ${leilao.horario}
-          </div>
-        ` : `
-          <label style="font-size:12px;font-weight:900;color:#f5c518">SELECIONE O PRÓXIMO LANCE (Incremento: ${formatarMoeda(inc)}):</label>
-          <select id="select-lance">${opcoesLance}</select>
-          <button class="btn btn-green" onclick="registrarLance()">🔨 DAR LANCE AGORA</button>
-        `}
 
-        <div class="doc-grid">
-          <button class="btn btn-gold" onclick="toggleGenealogia()">🧬 GENEALOGIA E FICHA TÉCNICA</button>
-          <a class="btn btn-dark" href="Catalogo.html?leilao=${lote.leilaoId}">📋 CATÁLOGO COMPLETO</a>
-          <a class="btn btn-dark" href="https://wa.me{WHATSAPP_ATENDIMENTO}?text=${msgWhats}" target="_blank">💬 FAÇA UMA PERGUNTA (WHATSAPP)</a>
-        </div>
+          ${leilao.status === "ENCERRADO" ? `
+            <div style="background:#7f1d1d;color:#fecaca;padding:14px;border-radius:10px;text-align:center;font-weight:900">
+              🔒 LEILÃO ENCERRADO — Lances finalizados para este lote.
+            </div>
+          ` : leilao.status === "EM_BREVE" ? `
+            <div style="background:#1e3a66;color:#f5c518;padding:14px;border-radius:10px;text-align:center;font-weight:900">
+              ⏳ PRÉ-LANCE ABRE EM ${formatarDataBR(leilao.data_abertura)} às ${leilao.horario}
+            </div>
+          ` : `
+            <label style="font-size:12px;font-weight:900;color:#f5c518">SELECIONE O PRÓXIMO LANCE (Incremento: ${formatarMoeda(inc)}):</label>
+            <select id="select-lance">${opcoesLance}</select>
+            <button id="btn-dar-lance" class="btn btn-green" onclick="registrarLance()">🔨 DAR LANCE AGORA</button>
+          `}
 
-        <div id="painel-genealogia" class="gen-panel">
-          <div class="gen-title">ÁRVORE GENEALÓGICA — ${lote.nome}</div>
-          <div style="margin-top:8px">
-            ${g.gpta ? `<span class="tag-pill">GPTA: ${g.gpta}</span>` : ""}
-            ${g.ipgl ? `<span class="tag-pill">IPGL: ${g.ipgl}</span>` : ""}
-            ${g.a2a2 ? `<span class="tag-pill">Beta-Caseína: ${g.a2a2}</span>` : ""}
+          <div class="doc-grid">
+            <button class="btn btn-gold" onclick="toggleGenealogia()">🧬 GENEALOGIA E FICHA TÉCNICA</button>
+            <a class="btn btn-dark" href="Catalogo.html?leilao=${loteAtual.leilao_id}">📋 CATÁLOGO COMPLETO</a>
+            <a class="btn btn-dark" href="https://wa.me{WHATSAPP_ATENDIMENTO}?text=${msgWhats}" target="_blank">💬 FAÇA UMA PERGUNTA (WHATSAPP)</a>
           </div>
-          <table class="gen-table">
-            <tr>
-              <td rowspan="2" style="width:45%;background:#f8fafc">
-                <strong>PAI:</strong><br>${g.pai || "-"}<br>
-                <small>PTA: ${g.paiPta || "-"} | Lact: ${g.paiLact || "-"}</small>
-              </td>
-              <td><strong>AVÔ PATERNO:</strong><br>${g.avoPaterno || "-"}</td>
-            </tr>
-            <tr>
-              <td><strong>AVÓ PATERNA:</strong><br>${g.avoPaterna || "-"}</td>
-            </tr>
-            <tr>
-              <td rowspan="2" style="background:#f8fafc">
-                <strong>MÃE:</strong><br>${g.mae || "-"}<br>
-                <small>PTA: ${g.maePta || "-"} | Lact: ${g.maeLact || "-"}</small>
+
+          <div id="painel-genealogia" class="gen-panel">
+            <div class="gen-title">ÁRVORE GENEALÓGICA — ${loteAtual.nome}</div>
+            <div style="margin-top:8px">
+              ${g.gpta ? `<span class="tag-pill">GPTA: ${g.gpta}</span>` : ""}
+              ${g.ipgl ? `<span class="tag-pill">IPGL: ${g.ipgl}</span>` : ""}
+              ${g.a2a2 ? `<span class="tag-pill">Beta-Caseína: ${g.a2a2}</span>` : ""}
+            </div>
+            <table class="gen-table">
+              <tr>
+                <td rowspan="2" style="width:45%;background:#f8fafc">
